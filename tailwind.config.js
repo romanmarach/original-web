@@ -4,21 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0a0a0f',
-        paper: '#f2f0eb',
-        gold: '#c8a96e',
-        'gold-dim': '#7a5f34',
-        rust: '#9b3a1e',
-        cream: '#e8e4db',
-        'muted-fg': '#6b6860',
+        ink: '#0b0a08',
+        raised: '#13110b',
+        gold: '#c6a15b',
+        'gold-bright': '#e3c788',
+        'gold-dim': '#8a743f',
+        ivory: '#ede8dc',
+        stone: '#a39b8b',
+        line: 'rgba(198, 161, 91, 0.16)',
+        'line-strong': 'rgba(198, 161, 91, 0.4)',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        body: ['Manrope', 'system-ui', 'sans-serif'],
         mono: ['"DM Mono"', 'monospace'],
-        body: ['Syne', 'system-ui', 'sans-serif'],
       },
-      backgroundImage: {
-        'ink-base': 'linear-gradient(135deg, #0a0a0f 0%, #0f0f18 100%)',
+      transitionTimingFunction: {
+        editorial: 'cubic-bezier(0.21, 0.6, 0.35, 1)',
       },
     },
   },

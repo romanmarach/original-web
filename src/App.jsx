@@ -1,5 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import BooksPage from "./pages/BooksPage";
@@ -9,9 +11,10 @@ import ContactPage from "./pages/ContactPage";
 
 function App() {
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0a0a0f' }}>
+    <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
       <Navbar />
-      <main style={{ position: 'relative', zIndex: 1 }}>
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/books" element={<BooksPage />} />
@@ -21,6 +24,7 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </main>
+      <Footer />
     </div>
   );
 }
