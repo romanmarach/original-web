@@ -55,11 +55,11 @@ function HomePage() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="grid grid-rows-[1fr_auto]"
         >
-          <div className="relative min-h-[260px] overflow-hidden border-b border-gold">
+          <div className="relative h-[430px] overflow-hidden border-b border-gold md:h-[520px] lg:h-auto lg:min-h-[260px]">
             <img
-              src="/media/self2.jpg"
+              src="/media/self3.jpg"
               alt="Roman Marach"
-              className="block h-full w-full object-cover object-[56%_16%] lg:object-[58%_14%]"
+              className="block h-full w-full -translate-y-8 scale-[1.06] object-cover object-[56%_50%] lg:-translate-y-20 lg:object-[58%_50%]"
             />
             <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-black/35 to-black/55" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
