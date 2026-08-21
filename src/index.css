@@ -92,6 +92,7 @@ em { color: var(--mithril); font-family: var(--serif); font-size: 1.06em; font-s
 .skip-link:focus { top: 1rem; left: 1rem; }
 /* readable by screen readers, invisible and zero-footprint on screen */
 .sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .wrap, .section-shell { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 .wrap--narrow { max-width: var(--max-narrow); }
 .section { padding-block: 5.5rem; }
@@ -485,5 +486,6 @@ em { color: var(--mithril); font-family: var(--serif); font-size: 1.06em; font-s
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
 
 

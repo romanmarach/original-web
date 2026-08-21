@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 
 const EMAIL = "romanmarach@ymail.com";
+const FORM_NAME = "contact";
 
 const fade = {
   initial: { opacity: 0, y: 22 },
@@ -11,22 +12,38 @@ const fade = {
 };
 
 function ContactPage() {
+  const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
-    const name = `${data.get("firstName")} ${data.get("lastName")}`.trim();
-    const subject = `${data.get("topic")} - from ${name || "portfolio visitor"}`;
-    const body = `From: ${name}\nEmail: ${data.get("email")}\n\n${data.get("message")}`;
+    data.set("form-name", FORM_NAME);
 
-    setMessage(
-      `Opening your mail app. If nothing opens, email ${EMAIL} directly.`,
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus("sending");
+    setMessage("");
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Netlify form submission failed: ${response.status}`);
+      }
+
+      form.reset();
+      setStatus("success");
+      setMessage("Message sent. I will reply as soon as I can.");
+    } catch (error) {
+      setStatus("error");
+      setMessage(`Something went wrong. Please email ${EMAIL} directly.`);
+    }
   }
 
   return (
@@ -104,8 +121,19 @@ function ContactPage() {
           {...fade}
           transition={{ ...fade.transition, delay: 0.08 }}
           className="form"
+          name={FORM_NAME}
+          method="POST"
+          action="/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
           onSubmit={handleSubmit}
         >
+          <input type="hidden" name="form-name" value={FORM_NAME} />
+          <div className="honeypot" aria-hidden="true">
+            <label htmlFor="bot-field">Do not fill this out</label>
+            <input id="bot-field" name="bot-field" tabIndex="-1" autoComplete="off" />
+          </div>
+
           <div className="field__row">
             <div className="field">
               <label htmlFor="firstName">First name</label>
@@ -161,11 +189,11 @@ function ContactPage() {
           </div>
 
           <div className="form__foot">
-            <button className="btn" type="submit">
-              Send message <span className="btn__arrow">-&gt;</span>
+            <button className="btn" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Sending" : "Send message"} <span className="btn__arrow">-&gt;</span>
             </button>
             <p className="form__note">
-              Your message goes straight to my inbox.
+              Delivered through Netlify Forms. Email is listed as a fallback.
             </p>
           </div>
 

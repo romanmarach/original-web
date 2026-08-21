@@ -13,6 +13,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="firstName" />
+      <input name="lastName" />
+      <input name="email" type="email" />
+      <select name="topic">
+        <option>Software role</option>
+        <option>Freelance build</option>
+        <option>Project collaboration</option>
+        <option>Something else</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
     <script>
       (function () {
         var redirect = sessionStorage.getItem("spa-redirect");
@@ -26,5 +40,6 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
+
 
 
