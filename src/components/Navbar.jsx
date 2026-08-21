@@ -1,36 +1,55 @@
-import { NavLink } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { navLinks } from '../data/content'
+﻿import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
+import { navLinks } from "../data/content";
 
 function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className="sticky top-0 z-50 border-b border-white/10 bg-black/50 backdrop-blur"
-    >
-      <nav className="section-shell flex h-16 items-center justify-between">
-        <NavLink to="/" className="font-display text-sm tracking-[0.25em] text-white">
-          ROMAN
+    <header className={`masthead${stuck ? " is-stuck" : ""}${open ? " is-open" : ""}`}>
+      <div className="wrap masthead__in">
+        <NavLink to="/" className="mark" aria-label="Roman Marach home" onClick={() => setOpen(false)}>
+          <span className="mark__glyph"><b>RM</b></span>
+          {/* the wordmark is gone visually, but the name still has to be
+              readable to screen readers and search engines */}
+          <span className="sr-only">Roman Marach</span>
         </NavLink>
-        <div className="flex gap-2 md:gap-4">
+
+        <button
+          className="burger"
+          type="button"
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span />
+          <span />
+        </button>
+
+        <nav className={`nav${open ? " is-open" : ""}`} id="primary-nav" aria-label="Primary">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
-              className={({ isActive }) =>
-                `rounded-full px-3 py-1 text-xs uppercase tracking-wider transition ${
-                  isActive ? 'bg-white text-black' : 'text-gray-300 hover:text-white'
-                }`
-              }
+              className={({ isActive }) => (isActive ? "active" : undefined)}
+              onClick={() => setOpen(false)}
             >
               {link.label}
             </NavLink>
           ))}
-        </div>
-      </nav>
-    </motion.header>
-  )
+        </nav>
+      </div>
+    </header>
+  );
 }
 
-export default Navbar
+export default Navbar;

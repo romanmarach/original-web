@@ -18,7 +18,11 @@
       "Bash(move tech1.mp4 media )",
       "Bash(move techHud.mp4 media )",
       "Bash(move v1.mp4 media )",
-      "Bash(move waves1.mp4 media)"
+      "Bash(move waves1.mp4 media)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5199/about)",
+      "Bash(node -e ' *)",
+      "Bash(node pdftext.cjs Full_Stack_Dev_Roman_Marach.pdf)"
     ]
   }
 }

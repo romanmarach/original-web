@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books — Adrian Vale</title>
+<meta name="description" content="Every book I have read, what I kept from it, and the ones I set down unfinished.">
+<meta name="theme-color" content="#08090C">
+<meta property="og:title" content="Books — Adrian Vale">
+<meta property="og:description" content="Every book I have read, what I kept from it, and the ones I set down unfinished.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MITHRIL — portfolio design system
+   Palette: obsidian / slate / pewter / silver / mithril white
+   Type:    Cormorant Garamond (display) · Jost (body) · JetBrains Mono (utility)
+   ============================================================ */
+
+:root{
+  --obsidian:#08090C;
+  --ink:#0C0F14;
+  --slate:#12171F;
+  --slate-hi:#171D27;
+
+  --mithril:#E9EDF3;
+  --silver:#A9B4C2;
+  --pewter:#727E8E;
+  --steel:#8CA3BE;
+
+  --line:rgba(180,199,222,.10);
+  --line-hi:rgba(180,199,222,.24);
+  --glow:rgba(140,163,190,.16);
+
+  --sans:"Jost","Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --pad:clamp(1.25rem,5vw,3rem);
+  --max:1160px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--obsidian);
+  color:var(--silver);
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:clamp(1rem,.97rem + .15vw,1.0625rem);
+  line-height:1.75;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* atmosphere: cold moonlight pooling top-right + faint floor light */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60rem 40rem at 78% -8%, rgba(140,163,190,.13), transparent 60%),
+    radial-gradient(46rem 34rem at 6% 108%, rgba(96,120,150,.10), transparent 62%),
+    linear-gradient(180deg,#0A0C11 0%,#08090C 46%,#070809 100%);
+}
+/* fine grain so the flats read as brushed metal, not flat digital black */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+::selection{background:rgba(140,163,190,.28);color:#fff}
+
+:focus-visible{
+  outline:1px solid var(--steel);
+  outline-offset:4px;
+  border-radius:2px;
+}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--slate);color:var(--mithril);padding:.75rem 1.25rem;
+  font-family:var(--mono);font-size:.75rem;border:1px solid var(--line-hi);
+}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:300;
+  color:var(--mithril);
+  margin:0;
+  line-height:1.08;
+  letter-spacing:-.005em;
+}
+h1{font-size:clamp(2.9rem,1.9rem + 4.6vw,5.6rem)}
+h2{font-size:clamp(2rem,1.5rem + 2.2vw,3.1rem)}
+h3{font-size:clamp(1.3rem,1.15rem + .7vw,1.6rem)}
+p{margin:0 0 1.15em}
+p:last-child{margin-bottom:0}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.6875rem;
+  font-weight:400;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--pewter);
+  display:flex;align-items:center;gap:.85rem;
+  margin:0 0 1.6rem;
+}
+.eyebrow::before{
+  content:"";width:1.75rem;height:1px;flex:none;
+  background:linear-gradient(90deg,transparent,var(--line-hi));
+}
+
+.lede{
+  font-size:clamp(1.05rem,1rem + .4vw,1.25rem);
+  line-height:1.72;
+  color:var(--silver);
+  max-width:52ch;
+}
+strong{color:var(--mithril);font-weight:400}
+em{color:var(--mithril);font-style:italic;font-family:var(--serif);font-size:1.06em}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.section--tight{padding-block:clamp(3.5rem,7vw,5.5rem)}
+
+.rule{
+  border:0;height:1px;margin:0;
+  background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+}
+
+/* elven ornament: hairline with a mithril lozenge at its centre */
+.ornament{display:flex;align-items:center;gap:1rem;margin-block:clamp(3rem,7vw,5rem)}
+.ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-hi))}
+.ornament span:last-child{background:linear-gradient(270deg,transparent,var(--line-hi))}
+.ornament i{
+  width:7px;height:7px;flex:none;transform:rotate(45deg);
+  border:1px solid var(--line-hi);
+  background:rgba(140,163,190,.12);
+}
+
+/* ---------- header ---------- */
+.masthead{
+  position:sticky;top:0;z-index:50;
+  border-bottom:1px solid transparent;
+  transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s;
+}
+.masthead.is-stuck{
+  background:rgba(8,9,12,.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+.masthead__in{
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  height:74px;
+}
+.mark{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);color:var(--mithril)}
+.mark__glyph{
+  width:30px;height:30px;flex:none;transform:rotate(45deg);
+  border:1px solid var(--line-hi);
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(233,237,243,.12),transparent 62%);
+  transition:border-color .45s var(--ease),transform .6s var(--ease);
+}
+.mark__glyph b{
+  transform:rotate(-45deg);
+  font-family:var(--serif);font-size:.9rem;font-weight:400;color:var(--mithril);
+  line-height:1;
+}
+.mark:hover .mark__glyph{border-color:rgba(180,199,222,.5);transform:rotate(135deg)}
+.mark:hover .mark__glyph b{transform:rotate(-135deg)}
+.mark__name{font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+
+.nav{display:flex;align-items:center;gap:clamp(1.25rem,3vw,2.4rem)}
+.nav a{
+  position:relative;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pewter);padding-block:.4rem;
+  transition:color .35s var(--ease);
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--steel);opacity:.7;
+  transition:right .45s var(--ease);
+}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--mithril)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{right:0}
+
+.burger{
+  display:none;width:42px;height:42px;background:none;border:1px solid var(--line);
+  cursor:pointer;padding:0;position:relative;
+}
+.burger span{
+  position:absolute;left:11px;width:20px;height:1px;background:var(--silver);
+  transition:transform .4s var(--ease),opacity .3s;
+}
+.burger span:nth-child(1){top:16px}
+.burger span:nth-child(2){top:25px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.95rem 1.6rem;border:1px solid var(--line-hi);color:var(--mithril);
+  background:rgba(233,237,243,.02);
+  position:relative;overflow:hidden;
+  transition:border-color .45s var(--ease),color .35s,transform .45s var(--ease);
+}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(120deg,transparent,rgba(180,199,222,.14),transparent);
+  transform:translateX(-110%);
+  transition:transform .8s var(--ease);
+}
+.btn:hover{border-color:rgba(180,199,222,.55);transform:translateY(-2px)}
+.btn:hover::before{transform:translateX(110%)}
+.btn__arrow{transition:transform .45s var(--ease)}
+.btn:hover .btn__arrow{transform:translateX(4px)}
+.btn--ghost{border-color:var(--line);color:var(--silver)}
+.btn--ghost:hover{color:var(--mithril)}
+
+.textlink{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--steel);display:inline-flex;align-items:center;gap:.6rem;
+  padding-bottom:.3rem;border-bottom:1px solid var(--line);
+  transition:color .35s,border-color .35s;
+}
+.textlink:hover{color:var(--mithril);border-color:var(--line-hi)}
+.textlink span{transition:transform .45s var(--ease)}
+.textlink:hover span{transform:translateX(4px)}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding-block:3rem 3.5rem;margin-top:auto}
+.foot__in{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:space-between}
+.foot__meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--pewter);text-transform:uppercase}
+.foot__links{display:flex;flex-wrap:wrap;gap:1.6rem}
+.foot__links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter);transition:color .35s}
+.foot__links a:hover{color:var(--mithril)}
+
+/* ---------- page header (interior pages) ---------- */
+.phead{padding-block:clamp(3.5rem,8vw,6rem) clamp(2rem,4vw,3rem)}
+.phead h1{margin-bottom:1.5rem}
+.phead .lede{max-width:56ch}
+
+/* ---------- cards ---------- */
+.card{
+  position:relative;display:block;
+  background:linear-gradient(160deg,var(--slate),var(--ink));
+  border:1px solid var(--line);
+  padding:clamp(1.6rem,3vw,2.2rem);
+  transition:border-color .5s var(--ease),transform .5s var(--ease),background .5s;
+}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(30rem 16rem at var(--mx,50%) var(--my,0%),var(--glow),transparent 70%);
+  transition:opacity .5s;
+}
+.card:hover{border-color:var(--line-hi);transform:translateY(-4px);background:linear-gradient(160deg,var(--slate-hi),var(--ink))}
+.card:hover::after{opacity:1}
+.card > *{position:relative;z-index:1}
+
+.meta{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pewter);
+}
+
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem;padding:0;list-style:none}
+.tags li{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;
+  color:var(--silver);padding:.3rem .6rem;
+  border:1px solid var(--line);background:rgba(233,237,243,.02);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .burger{display:block}
+  .nav{
+    position:fixed;inset:74px 0 auto;flex-direction:column;align-items:flex-start;
+    gap:0;padding:1rem var(--pad) 2rem;
+    background:rgba(9,11,15,.97);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+    clip-path:inset(0 0 100% 0);
+    transition:clip-path .5s var(--ease);
+  }
+  .nav.is-open{clip-path:inset(0 0 0 0)}
+  .nav a{width:100%;padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:.8rem}
+  .nav a::after{display:none}
+  .foot__in{flex-direction:column;align-items:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  [data-reveal]{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+<style>
+/* ---------- stats + currently reading ---------- */
+.bstrip{
+  display:grid;gap:1px;background:var(--line);
+  border-block:1px solid var(--line);
+  grid-template-columns:repeat(4,1fr);margin-bottom:clamp(3rem,6vw,4.5rem);
+}
+.bstat{background:var(--obsidian);padding:1.6rem 1.4rem}
+.bstat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,1.4rem + 1.6vw,2.6rem);color:var(--mithril);line-height:1;margin-bottom:.55rem}
+.bstat em{font-family:var(--mono);font-style:normal;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter)}
+
+.now{
+  display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;
+  padding:1.5rem 1.7rem;border:1px solid var(--line-hi);
+  background:linear-gradient(140deg,rgba(140,163,190,.09),transparent 62%);
+  margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+.now__label{display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel)}
+.now__label i{width:6px;height:6px;border-radius:50%;background:var(--steel);animation:pulse 3.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(140,163,190,.55)}70%{box-shadow:0 0 0 10px rgba(140,163,190,0)}100%{box-shadow:0 0 0 0 rgba(140,163,190,0)}}
+.now__title{font-family:var(--serif);font-size:clamp(1.25rem,1.1rem + .8vw,1.7rem);color:var(--mithril);line-height:1.2}
+.now__title small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter);margin-top:.6rem}
+
+/* ---------- view toggle ---------- */
+.views{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.toggle{display:inline-flex;border:1px solid var(--line)}
+.toggle button{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  background:none;border:0;color:var(--pewter);padding:.6rem 1.15rem;cursor:pointer;
+  transition:color .35s,background .35s;
+}
+.toggle button + button{border-left:1px solid var(--line)}
+.toggle button[aria-pressed="true"]{color:var(--mithril);background:rgba(140,163,190,.1)}
+.toggle button:hover{color:var(--mithril)}
+
+/* ---------- the shelf ---------- */
+.shelf-wrap{overflow-x:auto;padding-bottom:.5rem;-webkit-overflow-scrolling:touch}
+.shelf{
+  display:flex;align-items:flex-end;gap:4px;min-width:min-content;
+  height:19rem;padding:0 2px 1px;border-bottom:1px solid var(--line-hi);
+  position:relative;
+}
+.shelf::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:36px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(140,163,190,.06),transparent);
+}
+.spine{
+  position:relative;flex:none;border:1px solid var(--line);border-bottom:none;
+  background:linear-gradient(100deg,#0D1117,#1A212C 42%,#0E1319);
+  display:flex;align-items:center;justify-content:center;padding:1.1rem .25rem;
+  cursor:pointer;overflow:hidden;
+  transition:transform .5s var(--ease),border-color .5s,box-shadow .5s,background .5s;
+}
+.spine::before{
+  content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(180,199,222,.2);
+}
+.spine::after{
+  content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:rgba(180,199,222,.2);
+}
+.spine b{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--serif);font-weight:400;font-size:.92rem;letter-spacing:.07em;
+  color:var(--silver);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%;
+  transition:color .5s;
+}
+.spine:hover{transform:translateY(-16px);border-color:var(--line-hi);box-shadow:0 20px 40px -24px #000}
+.spine:hover b{color:var(--mithril)}
+.spine[aria-pressed="true"]{
+  transform:translateY(-16px);
+  border-color:rgba(200,216,235,.6);
+  background:linear-gradient(100deg,#131922,#232C39 42%,#141A22);
+  box-shadow:0 20px 44px -22px #000,0 0 30px -10px rgba(140,163,190,.45);
+}
+.spine[aria-pressed="true"] b{color:var(--mithril)}
+.spine--set{opacity:.62;border-style:dashed}
+
+.shelf-hint{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pewter);margin-top:1.2rem;
+}
+
+/* ---------- detail plate ---------- */
+.plate{
+  display:grid;gap:clamp(1.5rem,4vw,3.5rem);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  border:1px solid var(--line);background:linear-gradient(160deg,var(--slate),var(--ink));
+  padding:clamp(1.7rem,3.5vw,2.6rem);margin-top:2rem;
+}
+.plate h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.2rem);margin-bottom:.6rem}
+.plate__author{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pewter);margin-bottom:1.6rem}
+.plate__rows{list-style:none;margin:0;padding:0}
+.plate__rows li{display:flex;justify-content:space-between;gap:1.5rem;padding:.7rem 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--silver)}
+.plate__rows li span:first-child{color:var(--pewter);text-transform:uppercase;letter-spacing:.16em}
+.plate__note p{font-size:1.02rem;line-height:1.75}
+.plate__kept{
+  font-family:var(--serif);font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--mithril);
+  border-left:1px solid var(--line-hi);padding-left:1.4rem;margin-top:1.6rem;
+}
+.rate{display:inline-flex;gap:.3rem;align-items:center}
+.rate i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--line-hi)}
+.rate i.on{background:var(--steel);border-color:var(--steel)}
+
+/* ---------- notes view ---------- */
+.notes{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr)}
+.bcard{display:flex;flex-direction:column}
+.bcard h3{font-size:1.28rem;margin-bottom:.45rem;line-height:1.2}
+.bcard .meta{margin-bottom:1.1rem}
+.bcard p{font-size:.94rem;flex:1}
+.bcard__foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.bcard__foot .meta{margin:0}
+[hidden]{display:none !important}
+
+@media (max-width:900px){
+  .bstrip{grid-template-columns:repeat(2,1fr)}
+  .notes{grid-template-columns:repeat(2,1fr)}
+  .plate{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .notes{grid-template-columns:1fr}
+  .shelf{height:15rem}
+  .spine b{font-size:.8rem}
+  .now{flex-direction:column;align-items:flex-start}
+}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html" aria-label="Adrian Vale — home">
+      <span class="mark__glyph"><b>A</b></span>
+      <span class="mark__name">Adrian Vale</span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="books.html" aria-current="page">Books</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phead wrap" data-reveal="0">
+    <p class="eyebrow">The library</p>
+    <h1>Everything I&rsquo;ve read,<br>and what I kept from&nbsp;it</h1>
+    <p class="lede">
+      I log every book I finish and every one I set down. Spine width is real page count, so the
+      shelf is honest about what I actually got through. Pick one to read the note.
+    </p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(4.5rem,10vw,8rem)">
+    <div class="bstrip" id="bstrip" data-reveal="0"></div>
+
+    <div class="now" data-reveal=".05" id="now"></div>
+
+    <div class="views">
+      <div class="toggle" role="group" aria-label="Choose a view">
+        <button type="button" id="v-shelf" aria-pressed="true">Shelf</button>
+        <button type="button" id="v-notes" aria-pressed="false">Notes</button>
+      </div>
+      <p class="meta" id="count"></p>
+    </div>
+
+    <!-- shelf view -->
+    <div id="view-shelf">
+      <div class="shelf-wrap">
+        <div class="shelf" id="shelf" role="group" aria-label="Bookshelf"></div>
+      </div>
+      <p class="shelf-hint">Dashed spines are books I set down unfinished · Scroll the shelf sideways on small screens</p>
+      <div class="plate" id="plate" aria-live="polite"></div>
+    </div>
+
+    <!-- notes view -->
+    <div id="view-notes" hidden>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__meta">Adrian Vale · Built from scratch, no template</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="mailto:hello@adrianvale.dev">Email</a>
+      <a href="https://github.com/">GitHub</a>
+      <a href="https://linkedin.com/">LinkedIn</a>
+      <a href="assets/adrian-vale-resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   EDIT YOUR LIBRARY HERE — the shelf, the stats and the notes
+   all render from this one list.
+   status: "finished" | "reading" | "set down"
+   ══════════════════════════════════════════════════════════════ */
+var LIBRARY = [
+  { title:"Database Internals", author:"Alex Petrov", year:2026, pages:376, shelf:"Systems", status:"reading",
+    note:"Halfway through the storage-engine section. It is the first book that made B-trees feel like an engineering trade-off rather than a data structure.",
+    kept:"" },
+
+  { title:"Designing Data-Intensive Applications", author:"Martin Kleppmann", year:2025, pages:616, shelf:"Systems", status:"finished", rating:5,
+    note:"The book I recommend when someone asks how to get better at backend work. It reframed my mental model from ‘which database’ to ‘which guarantees, and what happens when they break’.",
+    kept:"Every system is a set of promises. Design starts with deciding which ones you are willing to break." },
+
+  { title:"A Philosophy of Software Design", author:"John Ousterhout", year:2026, pages:190, shelf:"Craft", status:"finished", rating:5,
+    note:"Short, opinionated, and the only style book I've re-read. Its argument about deep versus shallow modules changed how I draw boundaries in my own code.",
+    kept:"A module earns its interface. If the interface is as complicated as the implementation, delete the module." },
+
+  { title:"Piranesi", author:"Susanna Clarke", year:2026, pages:245, shelf:"Fiction", status:"finished", rating:5,
+    note:"Read it over two nights. A novel about a person mapping an infinite house, which is a suspiciously good description of debugging a system nobody documented.",
+    kept:"The narrator's patience with a world he doesn't understand yet. I think about that during on-call." },
+
+  { title:"Thinking in Systems", author:"Donella Meadows", year:2025, pages:240, shelf:"Ideas", status:"finished", rating:5,
+    note:"A primer on feedback loops written for policy people, which makes it far clearer than the engineering versions. Useful well outside software.",
+    kept:"The place to intervene is rarely the place the problem shows up." },
+
+  { title:"Crafting Interpreters", author:"Robert Nystrom", year:2026, pages:640, shelf:"Craft", status:"finished", rating:5,
+    note:"I wrote both interpreters alongside the book instead of reading it straight through. Took a full term and was worth every hour.",
+    kept:"Compilers stopped being magic. That single shift made me braver about reading unfamiliar codebases." },
+
+  { title:"The Silmarillion", author:"J.R.R. Tolkien", year:2025, pages:365, shelf:"Fiction", status:"finished", rating:5,
+    note:"Third attempt, first time finishing. Less a novel than a history, and much better once I stopped expecting it to behave like one.",
+    kept:"Worth building something whose backstory is bigger than the thing itself." },
+
+  { title:"Gödel, Escher, Bach", author:"Douglas Hofstadter", year:2026, pages:777, shelf:"Ideas", status:"finished", rating:4,
+    note:"Took me nine months and a notebook. Some of the dialogues are indulgent; the chapters on self-reference and formal systems are worth the whole book.",
+    kept:"Meaning can live in the pattern rather than the parts. Useful the first time you read a stack trace as a story." },
+
+  { title:"The Left Hand of Darkness", author:"Ursula K. Le Guin", year:2025, pages:304, shelf:"Fiction", status:"finished", rating:4,
+    note:"Le Guin builds a culture properly before she asks you to care about it, which is the same discipline as writing a spec before writing the service.",
+    kept:"Describe the constraints first. The story — and the design — follows from them." },
+
+  { title:"The Pragmatic Programmer", author:"Hunt &amp; Thomas", year:2024, pages:352, shelf:"Craft", status:"finished", rating:4,
+    note:"Read it my sophomore year, which was the right time. Some advice has aged; the chapter on tracer bullets has stuck with me on every project since.",
+    kept:"Ship a thin path through the whole system before you make any part of it good." },
+
+  { title:"Working in Public", author:"Nadia Eghbal", year:2026, pages:256, shelf:"Ideas", status:"finished", rating:4,
+    note:"On the economics and emotional cost of maintaining open source. Read it after my first repo got a demanding issue from a stranger.",
+    kept:"Attention, not code, is the scarce resource in a public project." },
+
+  { title:"The Name of the Wind", author:"Patrick Rothfuss", year:2024, pages:662, shelf:"Fiction", status:"finished", rating:4,
+    note:"Comfort reading, and the prose is genuinely lovely. I have made peace with never seeing book three.",
+    kept:"" },
+
+  { title:"Site Reliability Engineering", author:"Google", year:2025, pages:552, shelf:"Systems", status:"set down",
+    note:"Set down at page 210. It is a reference manual wearing a book's cover — excellent when I have a specific question, punishing to read front to back.",
+    kept:"Error budgets, which I now use as an argument in project planning even without the rest of the book." }
+];
+
+(function () {
+  var shelf = document.getElementById('shelf');
+  var plate = document.getElementById('plate');
+  var notes = document.getElementById('notes');
+  var strip = document.getElementById('bstrip');
+  var nowEl = document.getElementById('now');
+  var count = document.getElementById('count');
+  if (!shelf) return;
+
+  /* library data is authored by hand, so entities like &amp; pass through */
+  function txt(s) { return String(s == null ? '' : s); }
+
+  var reading  = LIBRARY.filter(function (b) { return b.status === 'reading'; });
+  var finished = LIBRARY.filter(function (b) { return b.status === 'finished'; });
+  var setdown  = LIBRARY.filter(function (b) { return b.status === 'set down'; });
+  var thisYear = finished.filter(function (b) { return b.year === 2026; });
+  var pages    = finished.reduce(function (n, b) { return n + b.pages; }, 0);
+
+  /* stats */
+  strip.innerHTML = [
+    ['Finished in 2026', thisYear.length],
+    ['Finished all-time', finished.length],
+    ['Pages, all-time', (pages / 1000).toFixed(1) + 'k'],
+    ['Set down unfinished', setdown.length]
+  ].map(function (s) {
+    return '<div class="bstat"><b>' + s[1] + '</b><em>' + s[0] + '</em></div>';
+  }).join('');
+
+  /* currently reading */
+  if (reading.length) {
+    var r = reading[0];
+    nowEl.innerHTML =
+      '<div><p class="now__label"><i></i>Currently reading</p></div>' +
+      '<p class="now__title">' + txt(r.title) +
+      '<small>' + txt(r.author) + ' · ' + r.pages + ' pages · ' + txt(r.shelf) + '</small></p>';
+  } else { nowEl.hidden = true; }
+
+  function stars(n) {
+    var out = '<span class="rate" aria-label="' + (n || 0) + ' out of 5">';
+    for (var i = 1; i <= 5; i++) out += '<i class="' + (i <= (n || 0) ? 'on' : '') + '"></i>';
+    return out + '</span>';
+  }
+
+  /* shelf — spine width tracks real page count */
+  var shelved = LIBRARY.filter(function (b) { return b.status !== 'reading'; });
+  count.textContent = shelved.length + ' books on the shelf';
+
+  shelf.innerHTML = shelved.map(function (b, i) {
+    var w = Math.max(26, Math.min(58, Math.round(b.pages / 13)));
+    var h = 68 + ((b.title.length * 7 + b.pages) % 32);
+    return '<button type="button" class="spine' + (b.status === 'set down' ? ' spine--set' : '') +
+      '" data-i="' + i + '" aria-pressed="' + (i === 0) + '"' +
+      ' style="width:' + w + 'px;height:' + h + '%">' +
+      '<b>' + txt(b.title) + '</b></button>';
+  }).join('');
+
+  function showPlate(i) {
+    var b = shelved[i];
+    plate.innerHTML =
+      '<div>' +
+        '<h3>' + txt(b.title) + '</h3>' +
+        '<p class="plate__author">' + txt(b.author) + '</p>' +
+        '<ul class="plate__rows">' +
+          '<li><span>Shelf</span><span>' + txt(b.shelf) + '</span></li>' +
+          '<li><span>' + (b.status === 'set down' ? 'Set down' : 'Finished') + '</span><span>' + b.year + '</span></li>' +
+          '<li><span>Pages</span><span>' + b.pages + '</span></li>' +
+          '<li><span>Rating</span><span>' + (b.rating ? stars(b.rating) : '—') + '</span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="plate__note"><p>' + txt(b.note) + '</p>' +
+        (b.kept ? '<p class="plate__kept">' + txt(b.kept) + '</p>' : '') +
+      '</div>';
+  }
+
+  shelf.addEventListener('click', function (e) {
+    var s = e.target.closest('.spine');
+    if (!s) return;
+    shelf.querySelectorAll('.spine').forEach(function (el) {
+      el.setAttribute('aria-pressed', String(el === s));
+    });
+    showPlate(Number(s.dataset.i));
+  });
+  showPlate(0);
+
+  /* notes view */
+  notes.innerHTML = shelved.map(function (b, i) {
+    return '<article class="card bcard" data-reveal="' + Math.min(i * 0.05, 0.3) + '">' +
+      '<h3>' + txt(b.title) + '</h3>' +
+      '<p class="meta">' + txt(b.author) + '</p>' +
+      '<p>' + txt(b.note) + '</p>' +
+      (b.kept ? '<p class="plate__kept" style="font-size:1rem">' + txt(b.kept) + '</p>' : '') +
+      '<div class="bcard__foot"><p class="meta">' + txt(b.shelf) + ' · ' + b.year + '</p>' +
+      (b.rating ? stars(b.rating) : '<span class="meta">Set down</span>') + '</div>' +
+      '</article>';
+  }).join('');
+
+  /* view toggle */
+  var vShelf = document.getElementById('v-shelf'), vNotes = document.getElementById('v-notes');
+  var pShelf = document.getElementById('view-shelf'), pNotes = document.getElementById('view-notes');
+  function setView(isShelf) {
+    vShelf.setAttribute('aria-pressed', String(isShelf));
+    vNotes.setAttribute('aria-pressed', String(!isShelf));
+    pShelf.hidden = !isShelf; pNotes.hidden = isShelf;
+    count.textContent = shelved.length + (isShelf ? ' books on the shelf' : ' notes');
+    if (!isShelf && window.revealScan) window.revealScan(notes);
+  }
+  vShelf.addEventListener('click', function () { setView(true); });
+  vNotes.addEventListener('click', function () { setView(false); });
+})();
+</script>
+
+<script>
+/* shared behaviour ------------------------------------------------ */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sticky masthead */
+  var head = document.querySelector('.masthead');
+  var onScroll = function () {
+    if (head) head.classList.toggle('is-stuck', window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* mobile nav */
+  var burger = document.querySelector('.burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        burger.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+      }
+    });
+  }
+
+  /* scroll reveal — rescannable, so pages that render cards from data
+     (projects, books) can register their new nodes after a re-render */
+  var io = null;
+  if (!reduced && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var delay = parseFloat(entry.target.dataset.reveal) || 0;
+        setTimeout(function () { entry.target.classList.add('is-in'); }, delay * 1000);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }
+
+  window.revealScan = function (root) {
+    var nodes = (root || document).querySelectorAll('[data-reveal]:not(.is-in)');
+    nodes.forEach(function (el) {
+      if (io) io.observe(el); else el.classList.add('is-in');
+    });
+  };
+  window.revealScan();
+
+  /* card sheen follows the cursor */
+  if (!reduced) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.card');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    }, { passive: true });
+  }
+})();
+
+</script>
+</body>
+</html>

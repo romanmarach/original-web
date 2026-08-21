@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Adrian Vale</title>
+<meta name="description" content="Selected engineering projects: a distributed job scheduler, a CRDT editor, a build cache and more.">
+<meta name="theme-color" content="#08090C">
+<meta property="og:title" content="Projects — Adrian Vale">
+<meta property="og:description" content="Selected engineering projects: a distributed job scheduler, a CRDT editor, a build cache and more.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MITHRIL — portfolio design system
+   Palette: obsidian / slate / pewter / silver / mithril white
+   Type:    Cormorant Garamond (display) · Jost (body) · JetBrains Mono (utility)
+   ============================================================ */
+
+:root{
+  --obsidian:#08090C;
+  --ink:#0C0F14;
+  --slate:#12171F;
+  --slate-hi:#171D27;
+
+  --mithril:#E9EDF3;
+  --silver:#A9B4C2;
+  --pewter:#727E8E;
+  --steel:#8CA3BE;
+
+  --line:rgba(180,199,222,.10);
+  --line-hi:rgba(180,199,222,.24);
+  --glow:rgba(140,163,190,.16);
+
+  --sans:"Jost","Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  --pad:clamp(1.25rem,5vw,3rem);
+  --max:1160px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--obsidian);
+  color:var(--silver);
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:clamp(1rem,.97rem + .15vw,1.0625rem);
+  line-height:1.75;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* atmosphere: cold moonlight pooling top-right + faint floor light */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60rem 40rem at 78% -8%, rgba(140,163,190,.13), transparent 60%),
+    radial-gradient(46rem 34rem at 6% 108%, rgba(96,120,150,.10), transparent 62%),
+    linear-gradient(180deg,#0A0C11 0%,#08090C 46%,#070809 100%);
+}
+/* fine grain so the flats read as brushed metal, not flat digital black */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+::selection{background:rgba(140,163,190,.28);color:#fff}
+
+:focus-visible{
+  outline:1px solid var(--steel);
+  outline-offset:4px;
+  border-radius:2px;
+}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--slate);color:var(--mithril);padding:.75rem 1.25rem;
+  font-family:var(--mono);font-size:.75rem;border:1px solid var(--line-hi);
+}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:300;
+  color:var(--mithril);
+  margin:0;
+  line-height:1.08;
+  letter-spacing:-.005em;
+}
+h1{font-size:clamp(2.9rem,1.9rem + 4.6vw,5.6rem)}
+h2{font-size:clamp(2rem,1.5rem + 2.2vw,3.1rem)}
+h3{font-size:clamp(1.3rem,1.15rem + .7vw,1.6rem)}
+p{margin:0 0 1.15em}
+p:last-child{margin-bottom:0}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.6875rem;
+  font-weight:400;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--pewter);
+  display:flex;align-items:center;gap:.85rem;
+  margin:0 0 1.6rem;
+}
+.eyebrow::before{
+  content:"";width:1.75rem;height:1px;flex:none;
+  background:linear-gradient(90deg,transparent,var(--line-hi));
+}
+
+.lede{
+  font-size:clamp(1.05rem,1rem + .4vw,1.25rem);
+  line-height:1.72;
+  color:var(--silver);
+  max-width:52ch;
+}
+strong{color:var(--mithril);font-weight:400}
+em{color:var(--mithril);font-style:italic;font-family:var(--serif);font-size:1.06em}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.section--tight{padding-block:clamp(3.5rem,7vw,5.5rem)}
+
+.rule{
+  border:0;height:1px;margin:0;
+  background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+}
+
+/* elven ornament: hairline with a mithril lozenge at its centre */
+.ornament{display:flex;align-items:center;gap:1rem;margin-block:clamp(3rem,7vw,5rem)}
+.ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-hi))}
+.ornament span:last-child{background:linear-gradient(270deg,transparent,var(--line-hi))}
+.ornament i{
+  width:7px;height:7px;flex:none;transform:rotate(45deg);
+  border:1px solid var(--line-hi);
+  background:rgba(140,163,190,.12);
+}
+
+/* ---------- header ---------- */
+.masthead{
+  position:sticky;top:0;z-index:50;
+  border-bottom:1px solid transparent;
+  transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s;
+}
+.masthead.is-stuck{
+  background:rgba(8,9,12,.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+.masthead__in{
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  height:74px;
+}
+.mark{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);color:var(--mithril)}
+.mark__glyph{
+  width:30px;height:30px;flex:none;transform:rotate(45deg);
+  border:1px solid var(--line-hi);
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(233,237,243,.12),transparent 62%);
+  transition:border-color .45s var(--ease),transform .6s var(--ease);
+}
+.mark__glyph b{
+  transform:rotate(-45deg);
+  font-family:var(--serif);font-size:.9rem;font-weight:400;color:var(--mithril);
+  line-height:1;
+}
+.mark:hover .mark__glyph{border-color:rgba(180,199,222,.5);transform:rotate(135deg)}
+.mark:hover .mark__glyph b{transform:rotate(-135deg)}
+.mark__name{font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+
+.nav{display:flex;align-items:center;gap:clamp(1.25rem,3vw,2.4rem)}
+.nav a{
+  position:relative;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pewter);padding-block:.4rem;
+  transition:color .35s var(--ease);
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--steel);opacity:.7;
+  transition:right .45s var(--ease);
+}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--mithril)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{right:0}
+
+.burger{
+  display:none;width:42px;height:42px;background:none;border:1px solid var(--line);
+  cursor:pointer;padding:0;position:relative;
+}
+.burger span{
+  position:absolute;left:11px;width:20px;height:1px;background:var(--silver);
+  transition:transform .4s var(--ease),opacity .3s;
+}
+.burger span:nth-child(1){top:16px}
+.burger span:nth-child(2){top:25px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.95rem 1.6rem;border:1px solid var(--line-hi);color:var(--mithril);
+  background:rgba(233,237,243,.02);
+  position:relative;overflow:hidden;
+  transition:border-color .45s var(--ease),color .35s,transform .45s var(--ease);
+}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(120deg,transparent,rgba(180,199,222,.14),transparent);
+  transform:translateX(-110%);
+  transition:transform .8s var(--ease);
+}
+.btn:hover{border-color:rgba(180,199,222,.55);transform:translateY(-2px)}
+.btn:hover::before{transform:translateX(110%)}
+.btn__arrow{transition:transform .45s var(--ease)}
+.btn:hover .btn__arrow{transform:translateX(4px)}
+.btn--ghost{border-color:var(--line);color:var(--silver)}
+.btn--ghost:hover{color:var(--mithril)}
+
+.textlink{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--steel);display:inline-flex;align-items:center;gap:.6rem;
+  padding-bottom:.3rem;border-bottom:1px solid var(--line);
+  transition:color .35s,border-color .35s;
+}
+.textlink:hover{color:var(--mithril);border-color:var(--line-hi)}
+.textlink span{transition:transform .45s var(--ease)}
+.textlink:hover span{transform:translateX(4px)}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding-block:3rem 3.5rem;margin-top:auto}
+.foot__in{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:space-between}
+.foot__meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--pewter);text-transform:uppercase}
+.foot__links{display:flex;flex-wrap:wrap;gap:1.6rem}
+.foot__links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter);transition:color .35s}
+.foot__links a:hover{color:var(--mithril)}
+
+/* ---------- page header (interior pages) ---------- */
+.phead{padding-block:clamp(3.5rem,8vw,6rem) clamp(2rem,4vw,3rem)}
+.phead h1{margin-bottom:1.5rem}
+.phead .lede{max-width:56ch}
+
+/* ---------- cards ---------- */
+.card{
+  position:relative;display:block;
+  background:linear-gradient(160deg,var(--slate),var(--ink));
+  border:1px solid var(--line);
+  padding:clamp(1.6rem,3vw,2.2rem);
+  transition:border-color .5s var(--ease),transform .5s var(--ease),background .5s;
+}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(30rem 16rem at var(--mx,50%) var(--my,0%),var(--glow),transparent 70%);
+  transition:opacity .5s;
+}
+.card:hover{border-color:var(--line-hi);transform:translateY(-4px);background:linear-gradient(160deg,var(--slate-hi),var(--ink))}
+.card:hover::after{opacity:1}
+.card > *{position:relative;z-index:1}
+
+.meta{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pewter);
+}
+
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem;padding:0;list-style:none}
+.tags li{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;
+  color:var(--silver);padding:.3rem .6rem;
+  border:1px solid var(--line);background:rgba(233,237,243,.02);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .burger{display:block}
+  .nav{
+    position:fixed;inset:74px 0 auto;flex-direction:column;align-items:flex-start;
+    gap:0;padding:1rem var(--pad) 2rem;
+    background:rgba(9,11,15,.97);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+    clip-path:inset(0 0 100% 0);
+    transition:clip-path .5s var(--ease);
+  }
+  .nav.is-open{clip-path:inset(0 0 0 0)}
+  .nav a{width:100%;padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:.8rem}
+  .nav a::after{display:none}
+  .foot__in{flex-direction:column;align-items:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  [data-reveal]{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+<style>
+.filters{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+  padding-block:1.4rem;border-block:1px solid var(--line);margin-bottom:clamp(2rem,4vw,3rem);
+}
+.filters__label{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pewter);margin-right:.8rem}
+.chip{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pewter);background:none;border:1px solid var(--line);
+  padding:.5rem .95rem;cursor:pointer;
+  transition:color .35s,border-color .35s,background .35s;
+}
+.chip:hover{color:var(--mithril);border-color:var(--line-hi)}
+.chip[aria-pressed="true"]{color:var(--mithril);border-color:var(--line-hi);background:rgba(140,163,190,.1)}
+.chip__n{color:var(--pewter);margin-left:.45rem;font-size:.62rem}
+
+.plist{display:grid;gap:1.25rem;grid-template-columns:repeat(2,1fr)}
+.plist .card--feature{grid-column:1 / -1;display:grid;gap:clamp(1.5rem,4vw,3.5rem);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+.card__top{display:flex;justify-content:space-between;gap:1.5rem;align-items:baseline;margin-bottom:1.1rem}
+.card h3{margin-bottom:.8rem}
+.card p{font-size:.96rem}
+.card__stat{
+  border-left:1px solid var(--line-hi);padding-left:1.5rem;
+}
+.card__stat b{
+  display:block;font-family:var(--serif);font-size:clamp(2rem,1.4rem + 2vw,2.9rem);
+  font-weight:300;color:var(--mithril);line-height:1;margin-bottom:.5rem;
+}
+.card__stat em{font-family:var(--mono);font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pewter)}
+.card__inline{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pewter);margin:0 0 1.4rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);
+}
+.card__inline b{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:var(--mithril);letter-spacing:0;margin-right:.5rem;vertical-align:-.1em}
+.card__links{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.card__links a{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--steel);transition:color .35s;display:inline-flex;gap:.5rem;align-items:center;
+}
+.card__links a:hover{color:var(--mithril)}
+.empty{padding:4rem 0;text-align:center;color:var(--pewter);font-family:var(--mono);font-size:.78rem;letter-spacing:.12em}
+
+@media (max-width:860px){
+  .plist{grid-template-columns:1fr}
+  .plist .card--feature{grid-template-columns:1fr}
+  .card__stat{border-left:none;border-top:1px solid var(--line-hi);padding-left:0;padding-top:1.3rem}
+}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <a class="mark" href="index.html" aria-label="Adrian Vale — home">
+      <span class="mark__glyph"><b>A</b></span>
+      <span class="mark__name">Adrian Vale</span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="books.html">Books</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phead wrap" data-reveal="0">
+    <p class="eyebrow">Projects</p>
+    <h1>Things I built<br>and what they cost&nbsp;me</h1>
+    <p class="lede">
+      Coursework is on my résumé; this is the work I chose. Each one started as a question I
+      couldn&rsquo;t answer by reading. Source is public where I&rsquo;m allowed to publish it.
+    </p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(4.5rem,10vw,8rem)">
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by area">
+      <span class="filters__label">Filter</span>
+      <!-- chips are generated from the data below -->
+    </div>
+    <div class="plist" id="plist"></div>
+    <p class="empty" id="empty" hidden>No projects in that category yet.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__meta">Adrian Vale · Built from scratch, no template</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="mailto:hello@adrianvale.dev">Email</a>
+      <a href="https://github.com/">GitHub</a>
+      <a href="https://linkedin.com/">LinkedIn</a>
+      <a href="assets/adrian-vale-resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   EDIT YOUR PROJECTS HERE — everything on this page renders from
+   this list. Set feature:true on the one you want shown large.
+   ══════════════════════════════════════════════════════════════ */
+var PROJECTS = [
+  {
+    feature: true,
+    title: "Aurelian",
+    tagline: "A distributed job scheduler",
+    area: "Systems",
+    context: "Personal · 2025—26",
+    body: "A fault-tolerant scheduler that runs recurring jobs across a worker pool without ever double-firing. Leader election over Redis, at-least-once delivery with idempotency keys, exponential backoff on retries, and a dashboard that shows you exactly which worker dropped what. I built it to find out what a queue really costs once you stop trusting the happy path.",
+    stat: { value: "12k", label: "jobs / minute sustained" },
+    stack: ["Go", "Redis", "gRPC", "PostgreSQL", "Docker"],
+    links: [{ label: "Source", href: "https://github.com/" }, { label: "Write-up", href: "#" }]
+  },
+  {
+    title: "Silverline",
+    tagline: "Offline-first collaborative editor",
+    area: "Web",
+    context: "Team of 3 · 2025",
+    body: "A markdown editor built on a CRDT so two people editing the same paragraph offline still converge cleanly when they reconnect. I owned the sync layer and the conflict-resolution tests.",
+    stat: { value: "38ms", label: "median sync latency" },
+    stack: ["TypeScript", "Yjs", "WebSockets", "React"],
+    links: [{ label: "Source", href: "https://github.com/" }, { label: "Live demo", href: "#" }]
+  },
+  {
+    title: "Waypoint",
+    tagline: "Self-hosted reading log",
+    area: "Tools",
+    context: "Personal · 2024—now",
+    body: "A small API and importer that keeps every book I read in one place, with notes, ratings and abandonment reasons. It is the source of truth behind the Books page on this site.",
+    stat: { value: "3", label: "import formats supported" },
+    stack: ["Python", "FastAPI", "SQLite", "Fly.io"],
+    links: [{ label: "Source", href: "https://github.com/" }, { label: "Books page", href: "books.html" }]
+  },
+  {
+    title: "Tidewatch",
+    tagline: "Coastal flood-risk pipeline",
+    area: "Data",
+    context: "Senior capstone · 2026",
+    body: "An ingestion pipeline that pulls NOAA tide and storm data hourly, normalises it, and scores flood risk for 40 stretches of the Oregon coast. Presented to the county planning office in April.",
+    stat: { value: "40", label: "coastal segments scored" },
+    stack: ["Python", "Airflow", "PostGIS", "AWS"],
+    links: [{ label: "Source", href: "https://github.com/" }, { label: "Paper", href: "#" }]
+  },
+  {
+    title: "Forge",
+    tagline: "Zero-config build cache",
+    area: "Tools",
+    context: "Personal · 2025",
+    body: "A content-addressed build cache for monorepos. Hashes inputs, skips work that hasn't changed, and falls back gracefully when the remote cache is unreachable. Cut our capstone team's CI from nine minutes to under three.",
+    stat: { value: "68%", label: "CI time removed" },
+    stack: ["Go", "S3", "GitHub Actions"],
+    links: [{ label: "Source", href: "https://github.com/" }]
+  },
+  {
+    title: "Northfield Transit",
+    tagline: "Live arrivals, done properly",
+    area: "Web",
+    context: "Internship · Summer 2025",
+    body: "Rebuilt a campus shuttle tracker that had been returning stale positions for two years. Replaced polling with a WebSocket feed, added an accessible arrivals board, and shipped it to roughly 4,000 weekly riders.",
+    stat: { value: "4k", label: "weekly riders" },
+    stack: ["TypeScript", "Next.js", "WebSockets", "Vercel"],
+    links: [{ label: "Live site", href: "#" }]
+  }
+];
+
+(function () {
+  var list = document.getElementById('plist');
+  var bar = document.getElementById('filters');
+  var empty = document.getElementById('empty');
+  if (!list || !bar) return;
+
+  var areas = PROJECTS.reduce(function (acc, p) {
+    acc[p.area] = (acc[p.area] || 0) + 1; return acc;
+  }, {});
+
+  function chip(label, count, active) {
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(active));
+    b.dataset.area = label;
+    b.innerHTML = label + '<span class="chip__n">' + count + '</span>';
+    return b;
+  }
+
+  bar.appendChild(chip('All', PROJECTS.length, true));
+  Object.keys(areas).sort().forEach(function (a) { bar.appendChild(chip(a, areas[a], false)); });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function render(area) {
+    var shown = PROJECTS.filter(function (p) { return area === 'All' || p.area === area; });
+    list.innerHTML = shown.map(function (p, i) {
+      var feature = p.feature && area === 'All';
+      var stat = p.stat
+        ? '<div class="card__stat"><b>' + esc(p.stat.value) + '</b><em>' + esc(p.stat.label) + '</em></div>'
+        : '';
+      var links = (p.links || []).map(function (l) {
+        return '<a href="' + esc(l.href) + '">' + esc(l.label) + ' <span aria-hidden="true">→</span></a>';
+      }).join('');
+      var main =
+        '<div class="card__top"><p class="meta">' + esc(p.context) + '</p>' +
+        '<p class="meta">' + esc(p.area) + '</p></div>' +
+        '<h3>' + esc(p.title) + ' — ' + esc(p.tagline) + '</h3>' +
+        '<p>' + esc(p.body) + '</p>' +
+        '<ul class="tags">' + p.stack.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+        (links ? '<div class="card__links">' + links + '</div>' : '');
+
+      /* the featured card sets its number beside the copy; the rest carry it inline */
+      var inline = p.stat
+        ? '<p class="card__inline"><b>' + esc(p.stat.value) + '</b> ' + esc(p.stat.label) + '</p>'
+        : '';
+
+      return '<article class="card ' + (feature ? 'card--feature' : '') + '" data-reveal="' +
+        Math.min(i * 0.06, 0.3) + '">' +
+        (feature ? '<div>' + main + '</div>' + stat : inline + main) +
+        '</article>';
+    }).join('');
+
+    if (empty) empty.hidden = shown.length > 0;
+    if (window.revealScan) window.revealScan(list);
+  }
+
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    bar.querySelectorAll('.chip').forEach(function (c) {
+      c.setAttribute('aria-pressed', String(c === b));
+    });
+    render(b.dataset.area);
+  });
+
+  render('All');
+})();
+</script>
+
+<script>
+/* shared behaviour ------------------------------------------------ */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sticky masthead */
+  var head = document.querySelector('.masthead');
+  var onScroll = function () {
+    if (head) head.classList.toggle('is-stuck', window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* mobile nav */
+  var burger = document.querySelector('.burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        burger.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+      }
+    });
+  }
+
+  /* scroll reveal — rescannable, so pages that render cards from data
+     (projects, books) can register their new nodes after a re-render */
+  var io = null;
+  if (!reduced && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var delay = parseFloat(entry.target.dataset.reveal) || 0;
+        setTimeout(function () { entry.target.classList.add('is-in'); }, delay * 1000);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }
+
+  window.revealScan = function (root) {
+    var nodes = (root || document).querySelectorAll('[data-reveal]:not(.is-in)');
+    nodes.forEach(function (el) {
+      if (io) io.observe(el); else el.classList.add('is-in');
+    });
+  };
+  window.revealScan();
+
+  /* card sheen follows the cursor */
+  if (!reduced) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.card');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    }, { passive: true });
+  }
+})();
+
+</script>
+</body>
+</html>

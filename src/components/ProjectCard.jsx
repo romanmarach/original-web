@@ -1,45 +1,52 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from "react-router-dom";
 
-function ProjectCard({ project }) {
-  const hasLiveUrl = Boolean(project.liveUrl)
-  const imageFitClass = project.imageFit === 'contain' ? 'object-contain bg-slate-950 p-2' : 'object-cover'
-
-  return (
-    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60">
-      <div className="aspect-[16/10] overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title}
-          className={`h-full w-full ${imageFitClass} transition duration-500 group-hover:scale-105`}
-        />
-      </div>
-      <div className="space-y-4 p-5">
-        <h3 className="font-display text-xl text-white">{project.title}</h3>
-        <p className="text-sm text-gray-300">{project.summary}</p>
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span key={tech} className="rounded-full border border-cyan-300/30 px-2 py-1 text-xs text-cyan-200">
-              {tech}
-            </span>
-          ))}
-        </div>
-        {hasLiveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200"
-          >
-            View Live Demo
-          </a>
-        ) : (
-          <Link to="/projects" className="inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200">
-            Explore Project
-          </Link>
-        )}
-      </div>
-    </article>
-  )
+function handleSheen(event) {
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+  card.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
 }
 
-export default ProjectCard
+function ProjectCard({ project, featured = false }) {
+  const hasLiveUrl = Boolean(project.liveUrl);
+  const imageClass = project.imageFit === "contain" ? "is-contain" : "";
+
+  return (
+    <article
+      className={`card project-card${featured ? " project-card--featured" : ""}`}
+      onPointerMove={handleSheen}
+    >
+      <div className="project-card__media">
+        <img src={project.image} alt={`${project.title} screenshot`} className={imageClass} width="1000" height="750" loading="lazy" decoding="async" />
+      </div>
+
+      <div className="project-card__body">
+        <div className="card__top">
+          <p className="meta">Project</p>
+          <p className="meta">{project.stack[0]}</p>
+        </div>
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <ul className="tags">
+          {project.stack.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+        <div className="card__links">
+          {hasLiveUrl ? (
+            <a className="textlink" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              View live <span aria-hidden="true">-&gt;</span>
+            </a>
+          ) : (
+            <Link className="textlink" to="/contact">
+              Ask about it <span aria-hidden="true">-&gt;</span>
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default ProjectCard;
+
