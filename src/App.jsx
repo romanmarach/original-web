@@ -1,6 +1,7 @@
 ﻿import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import BooksPage from "./pages/BooksPage";
@@ -14,6 +15,7 @@ function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <ScrollToTop />
       <Navbar />
       <main id="main" className="site-main">
         <Routes>
@@ -31,3 +33,4 @@ function App() {
 }
 
 export default App;
+
