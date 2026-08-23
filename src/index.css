@@ -489,3 +489,84 @@ em { color: var(--mithril); font-family: var(--serif); font-size: 1.06em; font-s
 
 
 
+
+/* ---- celestial nav ------------------------------------------------------
+   A ring of constellations above the hero. The transform on .cnav__item is
+   written by ConstellationNav.jsx every frame, so nothing here may set
+   `transform` on that element - depth, blur and opacity all come from JS. */
+.cnav { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); padding-block: 4.5rem 3.5rem; }
+.cnav__field {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(38rem 26rem at 50% 34%, rgba(140, 163, 190, 0.09), transparent 70%),
+    radial-gradient(22rem 18rem at 18% 68%, rgba(122, 148, 186, 0.06), transparent 72%),
+    radial-gradient(20rem 16rem at 84% 22%, rgba(150, 170, 200, 0.05), transparent 72%),
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(233, 237, 243, 0.5), transparent 60%),
+    radial-gradient(1.1px 1.1px at 27% 76%, rgba(233, 237, 243, 0.38), transparent 60%),
+    radial-gradient(1.3px 1.3px at 61% 12%, rgba(233, 237, 243, 0.44), transparent 60%),
+    radial-gradient(1px 1px at 78% 58%, rgba(233, 237, 243, 0.32), transparent 60%),
+    radial-gradient(1.2px 1.2px at 44% 88%, rgba(233, 237, 243, 0.34), transparent 60%),
+    radial-gradient(1px 1px at 90% 82%, rgba(233, 237, 243, 0.28), transparent 60%),
+    radial-gradient(1.1px 1.1px at 6% 46%, rgba(233, 237, 243, 0.3), transparent 60%);
+}
+.cnav__inner { position: relative; display: grid; justify-items: center; gap: 0; text-align: center; }
+.cnav__inner .eyebrow { justify-content: center; }
+
+.cnav__stage {
+  position: relative; width: 100%; height: clamp(20rem, 46vh, 30rem);
+  perspective: 1250px; perspective-origin: 50% 46%;
+  cursor: grab; touch-action: pan-y; /* vertical swipes still scroll the page */
+}
+.cnav__stage:active { cursor: grabbing; }
+.cnav__ring { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.cnav__item {
+  --cn-size: 15rem;
+  position: absolute; top: 50%; left: 50%;
+  width: var(--cn-size); height: var(--cn-size);
+  margin: calc(var(--cn-size) / -2) 0 0 calc(var(--cn-size) / -2);
+  padding: 0; border: 0; background: none; cursor: pointer;
+  will-change: transform, opacity, filter;
+}
+.cnav__item:focus-visible { outline: none; }
+.cnav__item:focus-visible .cnav__card { outline: 1px solid var(--steel); outline-offset: 8px; border-radius: 4px; }
+.cnav__card { position: relative; display: block; width: 100%; height: 100%; }
+.cnav__chart { width: 100%; height: 100%; overflow: visible; }
+
+.cnav__lines line { fill: none; stroke: rgba(180, 199, 222, 0.26); stroke-width: 0.5; transition: stroke 0.5s var(--ease); }
+.cnav__item.is-active .cnav__lines line { stroke: rgba(200, 216, 236, 0.52); stroke-dasharray: 1; animation: cnav-draw 0.9s var(--ease) both; }
+.cnav__item.is-active:hover .cnav__lines line,
+.cnav__item.is-active:focus-visible .cnav__lines line { stroke: rgba(233, 237, 243, 0.85); }
+
+.cnav__stars circle { fill: var(--mithril); filter: drop-shadow(0 0 2.5px rgba(180, 205, 235, 0.75)); animation: cnav-twinkle 4.6s ease-in-out var(--tw, 0s) infinite; }
+.cnav__item.is-active .cnav__stars circle { filter: drop-shadow(0 0 5px rgba(180, 205, 235, 0.9)); }
+
+.cnav__item.is-launch .cnav__card { animation: cnav-launch 0.42s cubic-bezier(0.5, 0, 0.9, 0.4) both; }
+
+.cnav__hud { display: grid; justify-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+.cnav__name { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; line-height: 1.1; color: var(--mithril); letter-spacing: 0.01em; animation: cnav-rise 0.55s var(--ease) both; }
+.cnav__note { margin: 0; font-size: 0.95rem; color: var(--pewter); }
+.cnav__dots { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+.cnav__dot { width: 7px; height: 7px; padding: 0; border: 1px solid var(--line-hi); border-radius: 50%; background: none; cursor: pointer; transition: background 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.cnav__dot.is-on { border-color: rgba(214, 228, 244, 0.8); background: #f2f6fb; box-shadow: 0 0 10px 2px rgba(180, 205, 235, 0.5); }
+.cnav__hint { margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pewter); opacity: 0.72; }
+.cnav__hint kbd { font: inherit; padding: 0.1rem 0.3rem; border: 1px solid var(--line-hi); border-radius: 3px; }
+
+.cnav__scroll { margin-top: 2.25rem; height: 3.25rem; width: 1px; background: linear-gradient(180deg, transparent, var(--line-hi) 45%, transparent); position: relative; }
+.cnav__scroll span { position: absolute; left: 50%; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: rgba(214, 228, 244, 0.85); box-shadow: 0 0 8px 2px rgba(180, 205, 235, 0.45); animation: cnav-fall 2.8s var(--ease) infinite; }
+
+.cnav__veil { position: fixed; inset: 0; z-index: 9997; pointer-events: none; opacity: 0; background: var(--obsidian); transition: opacity 0.42s ease-in; }
+.cnav.is-flying .cnav__veil { opacity: 1; }
+
+@keyframes cnav-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cnav-twinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes cnav-launch { from { transform: scale(1); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+@keyframes cnav-fall { 0% { top: 0; opacity: 0; } 25% { opacity: 1; } 80% { top: 100%; opacity: 0; } 100% { top: 100%; opacity: 0; } }
+@keyframes cnav-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 820px) {
+  .cnav { padding-block: 3rem 2.5rem; }
+  .cnav__stage { height: clamp(16rem, 40vh, 22rem); }
+  .cnav__item { --cn-size: 10.5rem; }
+  .cnav__hint { font-size: 0.62rem; }
+}

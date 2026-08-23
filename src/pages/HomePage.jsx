@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { finishedReading, projects, tags } from "../data/content";
 import ProjectCard from "../components/ProjectCard";
+import ConstellationNav from "../components/ConstellationNav";
 import { spine } from "../lib/spine";
 
 /* enough spines to read as a shelf; the column masks off the overflow */
@@ -36,6 +37,8 @@ function resetAstro(event) {
 function HomePage() {
   return (
     <>
+      <ConstellationNav />
+
       <section className="hero wrap">
         <div className="hero__grid">
           <motion.div {...fade}>
