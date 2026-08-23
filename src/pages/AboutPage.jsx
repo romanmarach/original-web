@@ -1,6 +1,7 @@
 ﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { skillGroups } from "../data/content";
+import TechnicalConstellation from "../components/TechnicalConstellation";
 
 const fade = {
   initial: { opacity: 0, y: 22 },
@@ -50,6 +51,8 @@ function AboutPage() {
           </p>
         </motion.div>
       </section>
+
+      <TechnicalConstellation />
 
       <section className="section section--tight wrap">
         <div className="about-lead">

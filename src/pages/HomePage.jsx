@@ -37,9 +37,11 @@ function resetAstro(event) {
 function HomePage() {
   return (
     <>
-      <ConstellationNav />
+      <div className="home-sky">
+        <ConstellationNav />
+      </div>
 
-      <section className="hero wrap">
+      <section className="hero hero--sky wrap">
         <div className="hero__grid">
           <motion.div {...fade}>
             <p className="status">

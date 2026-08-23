@@ -487,86 +487,199 @@ em { color: var(--mithril); font-family: var(--serif); font-size: 1.06em; font-s
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
+/* ---- celestial nav -------------------------------------------------------
+   A wheel whose centre sits far above the viewport: only its lower arc is ever
+   on screen, so the constellations hang over the top of the homepage. Every
+   transform on .cnav__guide and .cnav__item is written by ConstellationNav.jsx
+   each frame, so nothing here may set `transform` on those two - position,
+   depth and scale all come from the polar maths in JS. */
+/* deliberately no z-index: that would open a stacking context and trap the
+   expanded .cnav (z-index 60) below the sticky masthead (z-index 50) */
+.home-sky { position: relative; height: 0; }
+
+.cnav { position: absolute; top: 0; right: 0; left: 0; overflow: hidden; height: 16rem; pointer-events: none; }
+.cnav.is-expanded { position: fixed; inset: 0; z-index: 60; overflow: visible; height: 100vh; }
+
+.cnav__scrim { position: fixed; inset: 0; opacity: 0; pointer-events: none; background: rgba(5, 6, 9, 0.93); backdrop-filter: blur(7px) saturate(120%); -webkit-backdrop-filter: blur(7px) saturate(120%); transition: opacity 0.65s var(--ease); }
+.cnav.is-expanded .cnav__scrim { opacity: 1; pointer-events: auto; }
+
+.cnav__stage { position: absolute; inset: 0; }
 
 
+/* the sky the constellations hang in: a faint dust field, a few nebula washes
+   and a scatter of individually twinkling lights, dissolving toward the page */
+.cnav__sky { position: absolute; inset: -3rem 0 0; pointer-events: none; mask-image: linear-gradient(180deg, #000 58%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+.cnav.is-expanded .cnav__sky { inset: 0; mask-image: linear-gradient(180deg, #000 74%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 100%); }
+.cnav__sky::before { content: ""; position: absolute; inset: 0; background: radial-gradient(44rem 15rem at 50% 22%, rgba(140, 163, 190, 0.1), transparent 70%), radial-gradient(26rem 11rem at 16% 46%, rgba(122, 148, 186, 0.055), transparent 72%), radial-gradient(24rem 11rem at 84% 34%, rgba(150, 170, 200, 0.05), transparent 72%); }
+.cnav__dust { position: absolute; inset: 0; opacity: 0.62; background:
+  radial-gradient(1px 1px at 7% 22%, rgba(233, 237, 243, 0.55), transparent 60%),
+  radial-gradient(1px 1px at 23% 61%, rgba(233, 237, 243, 0.4), transparent 60%),
+  radial-gradient(1px 1px at 37% 14%, rgba(233, 237, 243, 0.5), transparent 60%),
+  radial-gradient(1px 1px at 46% 74%, rgba(233, 237, 243, 0.35), transparent 60%),
+  radial-gradient(1px 1px at 58% 33%, rgba(233, 237, 243, 0.45), transparent 60%),
+  radial-gradient(1px 1px at 69% 8%, rgba(233, 237, 243, 0.4), transparent 60%),
+  radial-gradient(1px 1px at 81% 52%, rgba(233, 237, 243, 0.5), transparent 60%),
+  radial-gradient(1px 1px at 92% 27%, rgba(233, 237, 243, 0.38), transparent 60%),
+  radial-gradient(1px 1px at 14% 82%, rgba(233, 237, 243, 0.3), transparent 60%),
+  radial-gradient(1px 1px at 64% 66%, rgba(233, 237, 243, 0.33), transparent 60%); }
+.cnav__sky i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #eef3fa; box-shadow: 0 0 calc(var(--s) * 2.6) rgba(180, 205, 235, 0.7); animation: cnav-star var(--d, 5s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes cnav-star { 0%, 100% { opacity: calc(var(--o) * 0.3); transform: scale(0.8); } 50% { opacity: var(--o); transform: scale(1); } }
 
-/* ---- celestial nav ------------------------------------------------------
-   A ring of constellations above the hero. The transform on .cnav__item is
-   written by ConstellationNav.jsx every frame, so nothing here may set
-   `transform` on that element - depth, blur and opacity all come from JS. */
-.cnav { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); padding-block: 4.5rem 3.5rem; }
-.cnav__field {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(38rem 26rem at 50% 34%, rgba(140, 163, 190, 0.09), transparent 70%),
-    radial-gradient(22rem 18rem at 18% 68%, rgba(122, 148, 186, 0.06), transparent 72%),
-    radial-gradient(20rem 16rem at 84% 22%, rgba(150, 170, 200, 0.05), transparent 72%),
-    radial-gradient(1.4px 1.4px at 12% 18%, rgba(233, 237, 243, 0.5), transparent 60%),
-    radial-gradient(1.1px 1.1px at 27% 76%, rgba(233, 237, 243, 0.38), transparent 60%),
-    radial-gradient(1.3px 1.3px at 61% 12%, rgba(233, 237, 243, 0.44), transparent 60%),
-    radial-gradient(1px 1px at 78% 58%, rgba(233, 237, 243, 0.32), transparent 60%),
-    radial-gradient(1.2px 1.2px at 44% 88%, rgba(233, 237, 243, 0.34), transparent 60%),
-    radial-gradient(1px 1px at 90% 82%, rgba(233, 237, 243, 0.28), transparent 60%),
-    radial-gradient(1.1px 1.1px at 6% 46%, rgba(233, 237, 243, 0.3), transparent 60%);
-}
-.cnav__inner { position: relative; display: grid; justify-items: center; gap: 0; text-align: center; }
-.cnav__inner .eyebrow { justify-content: center; }
+/* the arc guide: an implied orbit, not a tray. One hairline circle plus a ring
+   of etched ticks that turn with the wheel - both only just visible. */
+.cnav__orbit { position: absolute; inset: 0; pointer-events: none; mask-image: linear-gradient(90deg, transparent 6%, #000 22%, #000 78%, transparent 94%); -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 22%, #000 78%, transparent 94%); }
+.cnav.is-expanded .cnav__orbit { mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+.cnav__guide { position: absolute; top: 0; left: 50%; width: 1960px; height: 1960px; margin: -980px 0 0 -980px; pointer-events: none; will-change: transform; }
+.cnav__ring, .cnav__etch { position: absolute; border-radius: 50%; }
+.cnav__ring { inset: 0; border: 1px solid rgba(180, 199, 222, 0.055); }
+.cnav__etch { inset: 30px; background: repeating-conic-gradient(from 0deg, rgba(180, 199, 222, 0.55) 0deg 0.09deg, transparent 0.09deg 2.5deg); mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 8px) calc(100% - 1px), transparent calc(100% - 1px)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 8px) calc(100% - 1px), transparent calc(100% - 1px)); opacity: 0.3; transition: opacity 0.65s var(--ease); }
+.cnav.is-expanded .cnav__ring { border-color: rgba(180, 199, 222, 0.09); }
+.cnav.is-expanded .cnav__etch { opacity: 0.5; }
 
-.cnav__stage {
-  position: relative; width: 100%; height: clamp(20rem, 46vh, 30rem);
-  perspective: 1250px; perspective-origin: 50% 46%;
-  cursor: grab; touch-action: pan-y; /* vertical swipes still scroll the page */
-}
-.cnav__stage:active { cursor: grabbing; }
-.cnav__ring { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cnav__wheel { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 60%; }
+.cnav__item { position: absolute; top: 0; left: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; will-change: transform, opacity, filter; }
 
-.cnav__item {
-  --cn-size: 15rem;
-  position: absolute; top: 50%; left: 50%;
-  width: var(--cn-size); height: var(--cn-size);
-  margin: calc(var(--cn-size) / -2) 0 0 calc(var(--cn-size) / -2);
-  padding: 0; border: 0; background: none; cursor: pointer;
-  will-change: transform, opacity, filter;
-}
-.cnav__item:focus-visible { outline: none; }
-.cnav__item:focus-visible .cnav__card { outline: 1px solid var(--steel); outline-offset: 8px; border-radius: 4px; }
-.cnav__card { position: relative; display: block; width: 100%; height: 100%; }
-.cnav__chart { width: 100%; height: 100%; overflow: visible; }
+.cnav__card { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.cnav__card:focus-visible { outline: 1px solid var(--steel); outline-offset: 10px; border-radius: 6px; }
+.cnav__halo { position: absolute; inset: -24%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(150, 178, 214, 0.2), rgba(140, 163, 190, 0.055) 46%, transparent 70%); opacity: calc(var(--f, 0) * (0.5 + 0.5 * var(--h, 0))); }
+.cnav__chart { position: relative; width: 100%; height: 100%; overflow: visible; }
 
-.cnav__lines line { fill: none; stroke: rgba(180, 199, 222, 0.26); stroke-width: 0.5; transition: stroke 0.5s var(--ease); }
-.cnav__item.is-active .cnav__lines line { stroke: rgba(200, 216, 236, 0.52); stroke-dasharray: 1; animation: cnav-draw 0.9s var(--ease) both; }
-.cnav__item.is-active:hover .cnav__lines line,
-.cnav__item.is-active:focus-visible .cnav__lines line { stroke: rgba(233, 237, 243, 0.85); }
+/* --f is centrality (1 at the bottom of the arc), --h is hover on the centred
+   figure; both are written per frame so they stay in step with the motion */
+.cnav__lines line { fill: none; stroke: rgb(206, 220, 238); stroke-width: 0.55; stroke-opacity: calc(0.13 + 0.47 * var(--f, 0) + 0.28 * var(--h, 0)); }
+.cnav__stars circle { fill: var(--mithril); filter: drop-shadow(0 0 calc(1.5px + 4px * var(--f, 0) + 3px * var(--h, 0)) rgba(180, 205, 235, 0.8)); animation: cnav-twinkle 4.6s ease-in-out var(--tw, 0s) infinite; }
 
-.cnav__stars circle { fill: var(--mithril); filter: drop-shadow(0 0 2.5px rgba(180, 205, 235, 0.75)); animation: cnav-twinkle 4.6s ease-in-out var(--tw, 0s) infinite; }
-.cnav__item.is-active .cnav__stars circle { filter: drop-shadow(0 0 5px rgba(180, 205, 235, 0.9)); }
+.cnav__sub { position: absolute; top: calc(92% + 2.5rem); left: 50%; white-space: nowrap; transform: translateX(-50%) rotate(calc(-1 * var(--rot, 0deg))); opacity: var(--sub, 0); font-size: 1.2rem; color: var(--pewter); letter-spacing: 0.02em; }
+.cnav__label { position: absolute; top: 92%; left: 50%; white-space: nowrap; transform: translateX(-50%) rotate(calc(-1 * var(--rot, 0deg))); opacity: var(--lo, 0); font-family: var(--serif); font-size: 3.1rem; font-weight: 300; line-height: 1; letter-spacing: 0.015em; color: var(--mithril); text-shadow: 0 0 26px rgba(140, 163, 190, 0.45); }
 
-.cnav__item.is-launch .cnav__card { animation: cnav-launch 0.42s cubic-bezier(0.5, 0, 0.9, 0.4) both; }
+/* hovering these turns the wheel; they sit under it so the centred figure keeps
+   its own click, and they cover only the arc while the nav is still ambient */
+.cnav__zone { position: absolute; top: 0; z-index: 1; width: 22%; height: 11rem; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.cnav__zone--prev { left: 13%; }
+.cnav__zone--next { left: 65%; }
+.cnav.is-expanded .cnav__zone { width: 34vw; height: 100%; }
+.cnav.is-expanded .cnav__zone--prev { left: 0; }
+.cnav.is-expanded .cnav__zone--next { right: 0; left: auto; }
 
-.cnav__hud { display: grid; justify-items: center; gap: 0.6rem; margin-top: 0.5rem; }
-.cnav__name { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; line-height: 1.1; color: var(--mithril); letter-spacing: 0.01em; animation: cnav-rise 0.55s var(--ease) both; }
-.cnav__note { margin: 0; font-size: 0.95rem; color: var(--pewter); }
-.cnav__dots { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+.cnav__hud { position: absolute; bottom: 2rem; left: 50%; z-index: 3; display: grid; justify-items: center; gap: 1rem; opacity: 0; pointer-events: none; transform: translateX(-50%); text-align: center; transition: opacity 0.45s var(--ease); }
+.cnav.is-expanded .cnav__hud { opacity: 1; pointer-events: auto; transition-delay: 0.3s; }
+.cnav__dots { display: flex; gap: 0.6rem; }
 .cnav__dot { width: 7px; height: 7px; padding: 0; border: 1px solid var(--line-hi); border-radius: 50%; background: none; cursor: pointer; transition: background 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease); }
 .cnav__dot.is-on { border-color: rgba(214, 228, 244, 0.8); background: #f2f6fb; box-shadow: 0 0 10px 2px rgba(180, 205, 235, 0.5); }
-.cnav__hint { margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pewter); opacity: 0.72; }
-.cnav__hint kbd { font: inherit; padding: 0.1rem 0.3rem; border: 1px solid var(--line-hi); border-radius: 3px; }
+.cnav__hint { margin: 0.35rem 0 0; color: var(--pewter); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+.cnav__hint kbd { font: inherit; padding: 0.1rem 0.32rem; border: 1px solid var(--line-hi); border-radius: 3px; }
 
-.cnav__scroll { margin-top: 2.25rem; height: 3.25rem; width: 1px; background: linear-gradient(180deg, transparent, var(--line-hi) 45%, transparent); position: relative; }
-.cnav__scroll span { position: absolute; left: 50%; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: rgba(214, 228, 244, 0.85); box-shadow: 0 0 8px 2px rgba(180, 205, 235, 0.45); animation: cnav-fall 2.8s var(--ease) infinite; }
-
-.cnav__veil { position: fixed; inset: 0; z-index: 9997; pointer-events: none; opacity: 0; background: var(--obsidian); transition: opacity 0.42s ease-in; }
+.cnav__veil { position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none; background: var(--obsidian); transition: opacity 0.46s ease-in; }
 .cnav.is-flying .cnav__veil { opacity: 1; }
+.cnav.is-flying .cnav__wheel { opacity: 0; transform: scale(2.7); transition: transform 0.46s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.46s ease-in; }
+.cnav.is-flying .cnav__scrim { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
-@keyframes cnav-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes cnav-twinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-@keyframes cnav-launch { from { transform: scale(1); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
-@keyframes cnav-fall { 0% { top: 0; opacity: 0; } 25% { opacity: 1; } 80% { top: 100%; opacity: 0; } 100% { top: 100%; opacity: 0; } }
-@keyframes cnav-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cnav-twinkle { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* the hero clears the arc hanging over it */
+.hero--sky { padding-block-start: 11rem; }
 
 @media (max-width: 820px) {
-  .cnav { padding-block: 3rem 2.5rem; }
-  .cnav__stage { height: clamp(16rem, 40vh, 22rem); }
-  .cnav__item { --cn-size: 10.5rem; }
-  .cnav__hint { font-size: 0.62rem; }
+  .cnav { height: 12rem; }
+  .cnav__zone { height: 8.5rem; }
+  .cnav.is-expanded .cnav__zone { width: 30vw; height: 100%; }
+  .cnav__hud { bottom: 2.25rem; }
+  .hero--sky { padding-block-start: 7.5rem; }
+}
+
+/* ---- technical constellation (/about) ------------------------------------
+   Full-bleed skills carousel. Every transform on .tc__item is written by
+   TechnicalConstellation.jsx each frame, so nothing here may set `transform`
+   on it - position, scale and depth all come from the polar maths in JS. */
+.tc { position: relative; isolation: isolate; overflow: hidden; min-height: min(48rem, 92vh); padding: 3.25rem 0 2.25rem; background: radial-gradient(120% 90% at 50% 6%, #080e1a 0%, #05070e 44%, #020308 100%); color: var(--mithril); user-select: none; }
+
+/* --- nebula backdrop --- */
+.neb { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.neb__svg { position: absolute; inset: -6%; width: 112%; height: 112%; }
+.neb__dust circle { fill: #eaf1fb; }
+.neb__drift { transform-origin: 50% 50%; will-change: transform; }
+/* the filtered clouds rasterise once; only these cheap transforms animate */
+.neb__drift--a { animation: neb-a 140s ease-in-out infinite alternate; }
+.neb__drift--b { animation: neb-b 105s ease-in-out infinite alternate; }
+.neb__drift--c { animation: neb-c 170s ease-in-out infinite alternate; }
+@keyframes neb-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-1.4%, 1%, 0) scale(1.05); } }
+@keyframes neb-b { from { transform: translate3d(0, 0, 0) scale(1.03); } to { transform: translate3d(1.8%, -1.2%, 0) scale(1); } }
+@keyframes neb-c { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(1.1%, 1.4%, 0) scale(1.06); } }
+
+.neb__lights { position: absolute; inset: 0; }
+.neb__lights i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #f3f8ff; box-shadow: 0 0 calc(var(--s) * 3) rgba(168, 200, 240, 0.85), 0 0 calc(var(--s) * 7) rgba(120, 160, 220, 0.35); animation: tc-twinkle var(--d, 5s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes tc-twinkle { 0%, 100% { opacity: calc(var(--o) * 0.28); transform: scale(0.75); } 50% { opacity: var(--o); transform: scale(1); } }
+
+/* keeps the edges dark so the section reads as depth rather than wallpaper */
+.tc__vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(42% 46% at 50% 54%, rgba(2, 4, 8, 0.72), rgba(2, 4, 8, 0.32) 60%, transparent 100%), radial-gradient(78% 62% at 50% 46%, transparent 34%, rgba(4, 6, 10, 0.55) 78%, rgba(3, 4, 8, 0.92) 100%), linear-gradient(180deg, rgba(4, 6, 10, 0.85) 0%, transparent 22%, transparent 74%, rgba(3, 4, 8, 0.95) 100%); }
+
+/* --- heading --- */
+.tc__head { position: relative; z-index: 3; display: grid; justify-items: center; gap: 0.7rem; padding-inline: var(--pad); text-align: center; transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
+.tc.is-open .tc__head { opacity: 0.26; transform: translateY(-10px); }
+.tc__pill { padding: 0.4rem 1.15rem; border: 1px solid rgba(180, 199, 222, 0.28); border-radius: 999px; color: var(--silver); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.tc__head h2 { margin: 0; color: #f2f6fd; font-family: var(--serif); font-size: clamp(2.4rem, 5.4vw, 4.1rem); font-weight: 300; line-height: 1.04; letter-spacing: 0.005em; text-shadow: 0 0 46px rgba(120, 160, 220, 0.35); }
+.tc__head p { margin: 0; color: var(--silver); font-size: 1rem; }
+
+/* --- stage --- */
+.tc__stage { position: relative; z-index: 2; height: min(28rem, 44vh); margin-top: 0.75rem; cursor: grab; touch-action: pan-y; transition: height 0.6s var(--ease); }
+/* the expanded figure plus its skill labels needs more room than the arc does,
+   and the heading steps back rather than being collided with */
+.tc.is-open .tc__stage { height: min(34rem, 54vh); }
+.tc__stage:active { cursor: grabbing; }
+
+/* the wide sweeping guide arcs - implied orbits, never a container */
+.tc__orbits { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tc__orbits i { position: absolute; top: 50%; left: 50%; border: 1px solid rgba(150, 180, 220, 0.09); border-radius: 50%; }
+.tc__orbits i:nth-child(1) { width: 150rem; height: 150rem; margin: -74rem 0 0 -75rem; }
+.tc__orbits i:nth-child(2) { width: 118rem; height: 118rem; margin: -50rem 0 0 -59rem; border-color: rgba(150, 180, 220, 0.06); }
+.tc__orbits i:nth-child(3) { width: 190rem; height: 190rem; margin: -106rem 0 0 -95rem; border-color: rgba(150, 180, 220, 0.045); }
+
+.tc__wheel { position: absolute; inset: 0; }
+.tc__item { position: absolute; top: 50%; left: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; will-change: transform, opacity, filter; }
+
+.tc__fig { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tc__fig:focus-visible { outline: 1px solid var(--steel); outline-offset: 12px; border-radius: 8px; }
+.tc__halo { position: absolute; inset: -18%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(150, 190, 255, 0.22), rgba(110, 150, 215, 0.07) 44%, transparent 70%); opacity: calc(0.25 + 0.75 * var(--f, 0)); }
+.tc__chart { position: relative; width: 100%; height: 100%; overflow: visible; }
+
+/* --f is centrality (1 at the middle of the arc); the centred figure gets the
+   brighter, thicker, fully-lit treatment */
+.tc__lines line { fill: none; stroke: rgb(214, 230, 252); stroke-width: 0.42; stroke-opacity: calc(0.2 + 0.7 * var(--f, 0)); }
+.tc__stars circle { fill: #fff; opacity: calc(0.5 + 0.5 * var(--f, 0)); filter: drop-shadow(0 0 calc(1.5px + 5px * var(--f, 0)) rgba(170, 205, 255, 0.9)); animation: tc-star 4.8s ease-in-out var(--tw, 0s) infinite; }
+.tc__stars circle.is-hub { filter: drop-shadow(0 0 calc(2.5px + 9px * var(--f, 0)) rgba(185, 215, 255, 0.95)) drop-shadow(0 0 calc(6px + 18px * var(--f, 0)) rgba(120, 165, 235, 0.55)); }
+@keyframes tc-star { 0%, 100% { opacity: calc((0.5 + 0.5 * var(--f, 0)) * 0.72); } 50% { opacity: calc(0.5 + 0.5 * var(--f, 0)); } }
+
+/* --- per-figure caption --- */
+.tc__cap { position: absolute; top: 78%; left: 50%; width: 26rem; margin-left: -13rem; transform: scale(var(--lb, 1)); transform-origin: 50% 0; pointer-events: none; text-align: center; }
+.tc__kicker { margin: 0 0 0.5rem; color: rgba(190, 208, 232, 0.72); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.tc__name { margin: 0; color: #eef4fd; font-family: var(--serif); font-size: 2rem; font-weight: 300; line-height: 1; opacity: calc(0.42 + 0.58 * var(--f, 0)); text-shadow: 0 0 30px rgba(120, 160, 220, 0.4); }
+
+/* --- expanded skill labels --- */
+.tc__nodes { position: absolute; inset: 0; pointer-events: none; }
+.tc__node { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); opacity: 0; color: rgba(214, 230, 252, 0.92); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 12px rgba(6, 10, 18, 0.95); transition: opacity 0.45s var(--ease) var(--nd, 0s); }
+.tc__node.is-left { transform: translate(-100%, -50%) scale(var(--inv, 1)); }
+.tc__item.is-active .tc__node { opacity: var(--r, 0); }
+
+/* --- active detail block --- */
+.tc__detail { position: relative; z-index: 3; display: grid; justify-items: center; gap: 1.1rem; margin-top: 0.25rem; padding-inline: var(--pad); text-align: center; }
+.tc__blurb { max-width: 34ch; margin: 0; color: rgba(196, 212, 234, 0.9); font-size: 1rem; line-height: 1.65; }
+.tc__explore { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.2rem; border: 0; border-bottom: 1px solid rgba(180, 199, 222, 0.3); background: none; color: #eef4fd; cursor: pointer; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; transition: border-color 0.4s var(--ease), color 0.4s var(--ease); }
+.tc__explore:hover { border-bottom-color: rgba(214, 230, 252, 0.8); }
+
+/* --- footer --- */
+.tc__foot { position: relative; z-index: 3; display: grid; justify-items: center; gap: 1.15rem; margin-top: 1.5rem; }
+.tc__dots { display: flex; gap: 0.7rem; }
+.tc__dot { width: 7px; height: 7px; padding: 0; border: 1px solid rgba(180, 199, 222, 0.35); border-radius: 50%; background: none; cursor: pointer; transition: background 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.tc__dot.is-on { border-color: rgba(226, 238, 255, 0.9); background: #f4f8ff; box-shadow: 0 0 12px 2px rgba(150, 190, 250, 0.6); }
+.tc__hint { display: inline-flex; align-items: center; gap: 0.75rem; margin: 0; color: rgba(170, 190, 216, 0.7); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.tc__hint svg { width: 12px; height: 18px; flex: none; fill: none; stroke: rgba(170, 190, 216, 0.75); stroke-width: 1.1; }
+
+@media (max-width: 900px) {
+  .tc { min-height: auto; padding: 3.5rem 0 2.5rem; }
+  .tc__stage { height: 22rem; }
+  .tc__item { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
+  .tc__name { font-size: 1.6rem; }
+  .tc__cap { width: 18rem; margin-left: -9rem; }
+  .tc__node { font-size: 0.58rem; }
+  .tc__foot { margin-top: 1.75rem; }
 }
