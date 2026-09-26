@@ -45,15 +45,15 @@ function HomePage() {
             </p>
             <h1>Roman Marach</h1>
             <p className="hero__line">
-              Software developer building practical AI, automation, and web
-              products.
+              Software developer building C# systems, interactive simulations,
+              and practical AI-powered products.
             </p>
             <p className="lede">
-              I build practical software products using{" "}
-              <strong>web development</strong>, <strong>AI</strong>, and{" "}
-              <strong>automation</strong>. Recently, I have focused on tools
-              that process documents, extract useful information, and turn messy
-              workflows into clean user experiences.
+              I build backend and interactive software in <strong>C#</strong> and{" "}
+              <strong>Unity</strong>, with additional experience in Python,
+              applied AI, and full-stack development. My recent work includes
+              LimbVR, a VR rehabilitation simulator for upper-limb prosthetic
+              training.
             </p>
             <div className="hero__cta">
               <Link className="btn" to="/projects">

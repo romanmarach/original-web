@@ -45,8 +45,8 @@ function AboutPage() {
           <p className="eyebrow">About</p>
           <h1>Roman Marach</h1>
           <p className="lede">
-            I am a Computer Science graduate focused on building useful software
-            with AI, automation, and web tools.
+            I am a Computer Science graduate building backend systems,
+            interactive software, and practical AI-powered products.
           </p>
         </motion.div>
       </section>
@@ -62,11 +62,12 @@ function AboutPage() {
             transition={{ ...fade.transition, delay: 0.08 }}
           >
             <p>
-              I work mostly in Python, on backend systems and AI-powered tools -
-              document-processing pipelines, OCR extraction, and the LLM
-              integrations that turn raw output into something structured. I
-              like projects that take messy information and turn it into
-              something clear, usable, and fast.
+              I build backend and interactive software in C#, with recent work
+              focused on Unity-based VR systems. On LimbVR, I develop
+              application logic for state management, input processing, session
+              data flow, validation, and automated testing. I also use Python,
+              AI, and web technologies to build document-processing tools and
+              full-stack products.
             </p>
             <p>
               I did not start at the deep end. Before writing software full time
@@ -87,7 +88,7 @@ function AboutPage() {
               </li>
               <li>
                 <span>Focus</span>
-                <span>AI, automation, web products</span>
+                <span>C# systems, Unity/VR, applied AI</span>
               </li>
               <li>
                 <span>Interests</span>
@@ -164,9 +165,9 @@ function AboutPage() {
             transition={{ ...fade.transition, delay: 0.08 }}
             className="lede"
           >
-            The mix is intentionally practical: Python and backend fundamentals
-            first, the frontend and data layers around them, and the AI tooling
-            that most of my recent work runs on.
+            The mix is intentionally practical: C# and backend fundamentals,
+            interactive development in Unity, and the Python, web, and AI tools
+            I use to build complete products.
           </motion.p>
         </div>
 

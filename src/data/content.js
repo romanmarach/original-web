@@ -8,10 +8,10 @@
 ];
 
 export const tags = [
-  "Python",
+  "C#",
+  "Unity / VR",
   "Backend Systems",
   "AI / LLM Tools",
-  "Full-Stack Web",
 ];
 
 /* Single source of truth for every project on the site. Each page takes a
@@ -23,8 +23,8 @@ export const projects = [
     title: "LimbVR",
     period: "June 2026 - Present",
     summary:
-      "Unity-based VR rehabilitation simulator for upper-limb prosthetic training, letting users control a virtual prosthetic hand through object-grasping and placement tasks. Includes logging, validation, and automated testing tools that verify user inputs and surface inconsistent sensor readings.",
-    stack: ["C++", "Unity", "TextMeshPro"],
+      "Unity-based VR rehabilitation simulator for upper-limb prosthetic training. I develop C# application logic for state management, input processing, and session data flow, along with logging, validation, and automated testing tools that help surface inconsistent sensor readings during object-grasping and placement tasks.",
+    stack: ["C#", "Unity", "VR", "Automated Testing"],
     image: "/media/limbvrIcon-card.jpg",
     imageFit: "cover",
     onResume: true,
@@ -61,12 +61,12 @@ export const projects = [
   },
 ];
 
-/* Mirrors the skills block on the resume PDF. Python leads deliberately. */
+/* Mirrors the skills block on the resume PDF. */
 export const skillGroups = [
   {
     title: "Languages",
-    copy: "Python first, then whatever the problem calls for.",
-    items: ["Python", "JavaScript/TypeScript", "C++", "Java", "SQL", "Bash"],
+    copy: "C# for backend and interactive systems, with Python and web technologies for AI-powered and full-stack products.",
+    items: ["C#", "Python", "JavaScript/TypeScript", "C++", "Java", "SQL", "Bash"],
   },
   {
     title: "Build and ship",
