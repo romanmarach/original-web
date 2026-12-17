@@ -16,9 +16,8 @@ function Navbar() {
   return (
     <header className={`masthead${stuck ? " is-stuck" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap masthead__in">
-        <NavLink to="/" className="mark" aria-label="Roman Marach home" onClick={() => setOpen(false)}>
-          <span className="mark__initials" aria-hidden="true">RM</span>
-          <span className="mark__name">Roman Marach</span>
+        <NavLink to="/" className="mark" aria-label="RM, Roman Marach home" onClick={() => setOpen(false)}>
+          RM
         </NavLink>
 
         <button

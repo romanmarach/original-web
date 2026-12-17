@@ -123,10 +123,8 @@ em { color: var(--mithril); font-family: var(--serif); font-size: 1.06em; font-s
 .masthead { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; transition: background 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s; }
 .masthead.is-stuck, .masthead.is-open { border-bottom-color: var(--line); background: rgba(8, 9, 12, 0.78); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); }
 .masthead__in { display: flex; height: 74px; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.mark { display: flex; min-height: 44px; align-items: center; gap: 0.7rem; color: var(--mithril); font-weight: 400; line-height: 1; white-space: nowrap; }
-.mark__initials { font-family: var(--serif); font-size: 1.65rem; letter-spacing: 0.04em; }
-.mark__name { border-inline-start: 1px solid var(--line-hi); padding: 0.375rem 0 0.375rem 0.7rem; color: var(--silver); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.35s var(--ease); }
-.mark:hover .mark__name, .mark:focus-visible .mark__name { color: var(--mithril); }
+.mark { display: flex; min-width: 44px; min-height: 44px; align-items: center; color: var(--silver); font-family: var(--serif); font-size: 1.5rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; transition: color 0.35s var(--ease); }
+.mark:hover, .mark:focus-visible { color: var(--mithril); }
 .nav { display: flex; align-items: center; gap: 2rem; }
 .nav a { position: relative; padding-block: 0.4rem; color: var(--pewter); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0; text-transform: uppercase; transition: color 0.35s var(--ease); }
 .nav a::after { content: ""; position: absolute; right: 100%; bottom: 0; left: 0; height: 1px; background: var(--steel); opacity: 0.7; transition: right 0.45s var(--ease); }
