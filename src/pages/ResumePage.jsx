@@ -1,8 +1,7 @@
 ﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { experience, projects, skillGroups } from "../data/content";
+import { experience, projects, resumePdfUrl, skillGroups } from "../data/content";
 
-/* the three that appear in the resume PDF; /projects shows them properly */
 const builds = projects.filter((project) => project.onResume);
 
 const fade = {
@@ -27,7 +26,7 @@ function ResumePage() {
           <p style={{ marginTop: "2rem" }}>
             <a
               className="btn"
-              href="/resume/Full_Stack_Dev_Roman_Marach.pdf"
+              href={resumePdfUrl}
               target="_blank"
               rel="noopener noreferrer"
             >

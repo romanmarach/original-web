@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { motion } from "framer-motion";
+import { graduationDate, resumePdfUrl } from "../data/content";
 
 const EMAIL = "romanmarach@ymail.com";
 const FORM_NAME = "contact";
@@ -91,7 +92,7 @@ function ContactPage() {
             </li>
             <li>
               <a
-                href="/resume/Full_Stack_Dev_Roman_Marach.pdf"
+                href={resumePdfUrl}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -112,7 +113,7 @@ function ContactPage() {
             </li>
             <li>
               <span>Education</span>
-              <span>NJIT Computer Science, 2026</span>
+              <span>NJIT Computer Science, {graduationDate}</span>
             </li>
           </ul>
         </motion.div>

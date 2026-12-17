@@ -1,6 +1,6 @@
 ﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { finishedReading, projects, tags } from "../data/content";
+import { finishedReading, projects, resumePdfUrl, tags } from "../data/content";
 import ProjectCard from "../components/ProjectCard";
 import { spine } from "../lib/spine";
 
@@ -49,11 +49,11 @@ function HomePage() {
               and practical AI-powered products.
             </p>
             <p className="lede">
-              I build backend and interactive software in <strong>C#</strong> and{" "}
-              <strong>Unity</strong>, with additional experience in Python,
-              applied AI, and full-stack development. My recent work includes
-              LimbVR, a VR rehabilitation simulator for upper-limb prosthetic
-              training.
+              At <strong>Repligen</strong>, I develop software for lab and
+              bioprocessing instruments in C#/.NET, Python, and JavaScript.
+              I also test the instrument
+              hardware. At NJIT, I worked on LimbVR, a Unity-based rehabilitation
+              simulator for upper-limb prosthetic training.
             </p>
             <div className="hero__cta">
               <Link className="btn" to="/projects">
@@ -61,7 +61,7 @@ function HomePage() {
               </Link>
               <a
                 className="btn btn--ghost"
-                href="/resume/Full_Stack_Dev_Roman_Marach.pdf"
+                href={resumePdfUrl}
                 target="_blank"
                 rel="noreferrer"
               >

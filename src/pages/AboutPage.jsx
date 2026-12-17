@@ -1,6 +1,6 @@
 ﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { skillGroups } from "../data/content";
+import { experience, graduationDate, skillGroups } from "../data/content";
 
 const fade = {
   initial: { opacity: 0, y: 22 },
@@ -9,33 +9,7 @@ const fade = {
   transition: { duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
 };
 
-/* condensed from the resume; /resume keeps the full record */
-const path = [
-  {
-    period: "2021 - 2022",
-    role: "Help Desk Specialist",
-    org: "Wakefern Food Corp",
-    line: "Documented hardware issues and repairs on enterprise systems, and learned to explain technical problems to people who did not want a technical answer.",
-  },
-  {
-    period: "2024",
-    role: "Software Developer Intern",
-    org: "Wakefern Food Corp",
-    line: "Built a full-stack internal file-transfer application in JavaScript and Node.js, replacing a manual workflow with a centralized, secure one.",
-  },
-  {
-    period: "2026",
-    role: "B.S. Computer Science",
-    org: "NJIT",
-    line: "A broad CS curriculum weighted toward software engineering, algorithms, and practical project delivery.",
-  },
-  {
-    period: "2026 - Present",
-    role: "Backend Developer",
-    org: "NJIT",
-    line: "Backend application logic in C# for an interactive simulation platform - state management, event handling, input processing, and data flow.",
-  },
-];
+const path = [...experience].reverse();
 
 function AboutPage() {
   return (
@@ -62,12 +36,13 @@ function AboutPage() {
             transition={{ ...fade.transition, delay: 0.08 }}
           >
             <p>
-              I build backend and interactive software in C#, with recent work
-              focused on Unity-based VR systems. On LimbVR, I develop
-              application logic for state management, input processing, session
-              data flow, validation, and automated testing. I also use Python,
-              AI, and web technologies to build document-processing tools and
-              full-stack products.
+              At Repligen, I develop software for lab and bioprocessing
+              instruments in C#/.NET, Python, and JavaScript. I test the
+              hardware itself and troubleshoot how it
+              interacts with the software. At NJIT, I developed application
+              logic and testing tools for LimbVR, a Unity-based rehabilitation
+              simulator. I also build document-processing tools and full-stack
+              products.
             </p>
             <p>
               I did not start at the deep end. Before writing software full time
@@ -84,7 +59,7 @@ function AboutPage() {
             <ul className="fact-list">
               <li>
                 <span>Education</span>
-                <span>B.S. Computer Science, NJIT, 2026</span>
+                <span>B.S. Computer Science, NJIT, {graduationDate}</span>
               </li>
               <li>
                 <span>Focus</span>
@@ -135,7 +110,7 @@ function AboutPage() {
         <div className="path">
           {path.map((step, index) => (
             <motion.article
-              key={step.role}
+              key={`${step.role}-${step.period}`}
               {...fade}
               transition={{ ...fade.transition, delay: index * 0.07 }}
               className="path__step"
@@ -143,7 +118,7 @@ function AboutPage() {
               <b className="meta">{step.period}</b>
               <h3>{step.role}</h3>
               <p className="meta path__org">{step.org}</p>
-              <p>{step.line}</p>
+              <p>{step.details}</p>
             </motion.article>
           ))}
         </div>

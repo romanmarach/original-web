@@ -17,10 +17,8 @@ function Navbar() {
     <header className={`masthead${stuck ? " is-stuck" : ""}${open ? " is-open" : ""}`}>
       <div className="wrap masthead__in">
         <NavLink to="/" className="mark" aria-label="Roman Marach home" onClick={() => setOpen(false)}>
-          <span className="mark__glyph"><b>RM</b></span>
-          {/* the wordmark is gone visually, but the name still has to be
-              readable to screen readers and search engines */}
-          <span className="sr-only">Roman Marach</span>
+          <span className="mark__initials" aria-hidden="true">RM</span>
+          <span className="mark__name">Roman Marach</span>
         </NavLink>
 
         <button

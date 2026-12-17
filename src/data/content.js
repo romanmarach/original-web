@@ -7,6 +7,11 @@
   { to: "/contact", label: "Contact" },
 ];
 
+export const resumePdfUrl = "/resume/AI_SWE_RomanVMarach_Resume.pdf";
+export const graduationDate = "August 2026";
+
+const limbVrPeriod = "June 2026 - August 2026";
+
 export const tags = [
   "C#",
   "Unity / VR",
@@ -21,9 +26,9 @@ export const tags = [
 export const projects = [
   {
     title: "LimbVR",
-    period: "June 2026 - Present",
+    period: limbVrPeriod,
     summary:
-      "Unity-based VR rehabilitation simulator for upper-limb prosthetic training. I develop C# application logic for state management, input processing, and session data flow, along with logging, validation, and automated testing tools that help surface inconsistent sensor readings during object-grasping and placement tasks.",
+      "Unity-based VR rehabilitation simulator for upper-limb prosthetic training. I developed C# application logic for state management, input processing, and session data flow, along with logging, validation, and automated testing tools that helped surface inconsistent sensor readings during object-grasping and placement tasks.",
     stack: ["C#", "Unity", "VR", "Automated Testing"],
     image: "/media/limbvrIcon-card.jpg",
     imageFit: "cover",
@@ -101,22 +106,32 @@ export const skillGroups = [
 /* Single source of truth for roles - /resume and /about both read this */
 export const experience = [
   {
+    role: "Software Engineer",
+    org: "Repligen Corp",
+    location: "Bridgewater, NJ",
+    period: "October 2026 - Present",
+    details:
+      "Develop software for laboratory and bioprocessing instruments in C#/.NET, Python, and JavaScript. Test instrument hardware and troubleshoot how it interacts with the software.",
+    extra:
+      "Use REST APIs and PostgreSQL for instrument communication and data processing, and build unit and integration tests. Validate AI-assisted development work through code review and functional testing.",
+  },
+  {
     role: "Backend Developer",
     org: "NJIT",
     location: "Newark, NJ",
-    period: "June 2026 - Present",
+    period: limbVrPeriod,
     details:
-      "Develop and maintain backend application logic in C#, implementing state management, event handling, input processing, and data flow for an interactive simulation platform.",
+      "Developed C# backend logic for the LimbVR simulator, including state management, event handling, input processing, and data flow.",
     extra:
-      "Designed and documented REST endpoints exposing simulation session and sensor data to the team's downstream analysis tools.",
+      "Built logging and validation tools to identify inconsistent sensor readings and support automated testing.",
   },
   {
     role: "Software Developer Intern",
     org: "Wakefern Food Corp",
     location: "Edison, NJ",
-    period: "June 2024 - August 2024",
+    period: "June 2022 - August 2022",
     details:
-      "Built a full-stack internal file-transfer application using JavaScript and Node.js, letting store and on-site technicians securely send files and diagnostic information back to headquarters, replacing a manual workflow with a centralized, secure process.",
+      "Built an internal JavaScript and Node.js tool that let store technicians securely send files and diagnostic information to headquarters.",
     extra:
       "Implemented frontend interfaces, backend file-transfer logic, database integration, and secure data handling across the full application stack.",
   },

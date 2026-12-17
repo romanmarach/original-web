@@ -1,4 +1,6 @@
-﻿function Footer() {
+﻿import { resumePdfUrl } from "../data/content";
+
+function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot__in">
@@ -20,7 +22,7 @@
             LinkedIn
           </a>
           <a
-            href="/resume/Full_Stack_Dev_Roman_Marach.pdf"
+            href={resumePdfUrl}
             target="_blank"
             rel="noreferrer"
           >
